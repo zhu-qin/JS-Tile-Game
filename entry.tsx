@@ -1,4 +1,4 @@
-import { Game } from "./src/game.js"
+import { Game } from "./src/game.tsx"
  
 class Entry {
     constructor(game) {
@@ -8,7 +8,7 @@ class Entry {
     render() {
         let canvas = document.getElementById("canvas");
         let ctx = canvas.getContext("2d");
-        ctx.strokeText("Outlined Text Here", 50, 140);
+        ctx.strokeText("Outlined Text Here Hello Testing", 50, 140);
     }
 }
 
