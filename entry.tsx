@@ -44,11 +44,11 @@ function App() {
       <p>Count: {state.count}</p>
       <button onClick={addFive}>Add 5</button>
       <button onClick={reset}>Reset</button>
+      <button onClick={() => entry.game.start()}>Start Game</button>
+      <button onClick={() => entry.game.stop()}>Stop Game</button>
     </div>
   );
 }
-
-
 
 
 createRoot(rootElement).render(
@@ -59,29 +59,12 @@ createRoot(rootElement).render(
 
 
 
-
-
 class Entry {
-
     game: Game;
-
     constructor(game: Game) {
-        this.game = new Game();
-    }
-
-    render(string: String) {
-        let canvas = document.getElementById("canvas");
-        let ctx = canvas.getContext("2d");
-        ctx.strokeText(string, 50, 140);
-    }
-
-    sayHello(): String {
-        return "Hello World"
+        this.game = new Game(500, 500);
     }
 }
 
 
 let entry = new Entry();
-entry.render("Hello world One");
-console.log(entry.sayHello());
-// console.log("hello")
