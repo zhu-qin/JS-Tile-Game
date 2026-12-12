@@ -1,10 +1,19 @@
+import {Handler} from "./handler";
+import { State } from './states/state.tsx';
+import { GameState } from './states/game_state.tsx';
+import { Images } from './graphics/images.tsx';
+import { Assets } from './graphics/assets.tsx';
+
+
 class Game {
-    canvas: HTMLCanvasElement | null = null;
-    context: CanvasRenderingContext2D | null = null;
+    canvas: HTMLCanvasElement;
+    context: CanvasRenderingContext2D;
     width: number;
     height: number;
     running: boolean = false;
     intervalId: ReturnType<typeof setInterval> | null = null;
+    handler: Handler;
+    gameState: GameState;
 
     constructor(width: number, height: number) {
         this.width = width;
@@ -13,21 +22,43 @@ class Game {
     }
 
     init() {
-        this.canvas = document.getElementById("canvas");
+        const canvasEl = document.getElementById("canvas") as HTMLCanvasElement | null;
+        if (!canvasEl) {
+            throw new Error("Canvas element with id 'canvas' not found.");
+        }
+
+        this.canvas = canvasEl;
         this.canvas.width = this.width;
         this.canvas.height = this.height;
-        this.context = canvas.getContext("2d");
 
+        const ctx = this.canvas.getContext("2d");
+        if (!ctx) {
+            throw new Error("Could not initialize 2D context.");
+        }
+
+        this.context = ctx;
+        this.handler = new Handler(this);
+        this.gameState = new GameState(this.handler);
+        
+
+        State.setState(this.gameState);
     }
 
     start() {
+       this.init() 
        if(this.running) {
             return;
        }
-       this.init();
        this.running = true;
-       this.run();
+       const startFunction = () => {
+            Assets.init();
+            this.run();
+       }
+       
+       Images.loadImages(this.context, startFunction);
+       
     }
+
 
     stop() {
         if (!this.running) {
@@ -49,13 +80,12 @@ class Game {
     }
 
     tick() {
-
+        this.gameState.tick();
     }
 
     render() {
         this.context.clearRect(0, 0, this.width, this.height);
-        this.context.fillStyle = 'green';
-        this.context.fillRect(0, 0, 150, 75);
+        this.gameState.render(this.context);
     }
 }
 
