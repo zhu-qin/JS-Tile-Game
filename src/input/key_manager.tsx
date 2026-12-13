@@ -12,7 +12,11 @@ class KeyManager {
 
     init() {
         window.addEventListener('keydown', (event) => {
+            if (event.key === " ") {
+                event.preventDefault();
+            }
             this.keys[event.key] = true;
+            
         });
 
         window.addEventListener('keyup', (event) => {

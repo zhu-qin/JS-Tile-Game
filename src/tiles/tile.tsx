@@ -7,8 +7,8 @@ class Tile {
     static rock: Tile;
     static dirt: Tile;
 
-    static TILE_WIDTH: number = 32;
-    static TILE_HEIGHT: number = 32;
+    static TILE_WIDTH: number = 64;
+    static TILE_HEIGHT: number = 64;
 
     texture: Image;
     id: number;
@@ -19,7 +19,6 @@ class Tile {
         Tile.rock = new Tile(Assets.rock, 1, true);
         Tile.dirt = new Tile(Assets.dirt, 2, false);
     }
-
 
     constructor(texture: Image, id: int, isSolid: boolean) {
         this.texture = texture;

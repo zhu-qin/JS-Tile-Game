@@ -4,6 +4,7 @@ import { GameState } from './states/game_state.tsx';
 import { Images } from './graphics/images.tsx';
 import { Assets } from './graphics/assets.tsx';
 import { KeyManager } from './input/key_manager.tsx';
+import { GameCamera } from './graphics/game_camera.tsx';
 
 
 class Game {
@@ -16,6 +17,7 @@ class Game {
     handler: Handler;
     gameState: GameState;
     keyManager: KeyManager;
+    gameCamera: GameCamera;
 
     constructor(width: number, height: number) {
         this.width = width;
@@ -40,6 +42,7 @@ class Game {
 
         this.context = ctx;
         this.handler = new Handler(this);
+        this.gameCamera = new GameCamera(this.handler, 0, 0);
         this.keyManager = new KeyManager(this.handler);
         this.gameState = new GameState(this.handler);
       

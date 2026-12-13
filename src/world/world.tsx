@@ -49,7 +49,9 @@ class World {
             for (let x = 0; x < this.gameWidth; x++) {
                 let tileToRender = this.getTile(x,y)
            
-                tileToRender.render(context, x*Tile.TILE_WIDTH, y*Tile.TILE_HEIGHT);
+                tileToRender.render(context, 
+                    x*Tile.TILE_WIDTH - this.handler.getGameCamera().xOffSet, 
+                    y*Tile.TILE_HEIGHT - this.handler.getGameCamera().yOffSet);
             }
         }
     }

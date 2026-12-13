@@ -62,7 +62,7 @@ createRoot(rootElement).render(
 class Entry {
     game: Game;
     constructor(game: Game) {
-        this.game = new Game(600, 600);
+        this.game = new Game(800, 600);
     }
 }
 

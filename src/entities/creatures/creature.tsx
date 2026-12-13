@@ -4,8 +4,8 @@ import {Handler} from '../handler.tsx';
 class Creature extends Entity {
 
     static DEFAULT_SPEED: number = 3;
-    static DEFAULT_CREATURE_WIDTH: number = 64;
-    static DEFAULT_CREATURE_HEIGHT: number = 64;
+    static DEFAULT_CREATURE_WIDTH: number = 32;
+    static DEFAULT_CREATURE_HEIGHT: number = 32;
 
     speed: number;
     xMove: number = 0;

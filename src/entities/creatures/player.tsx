@@ -18,7 +18,8 @@ class Player extends Creature {
 
     constructor(handler, x, y ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
-        this.width = 44;
+        this.width = 33;
+        this.height = 48;
 
         this.animateUp = new Animation(50, Assets.playerUp);
         this.animateDown = new Animation(50, Assets.playerDown);
@@ -51,7 +52,6 @@ class Player extends Creature {
         }
         
         this.lastFrame = this.currentFrame;
-
 
         if (this.yMove == 0 && this.xMove == 0) {
             this.currentFrame = this.lastFrame
@@ -88,14 +88,19 @@ class Player extends Creature {
             this.xMove = this.speed;
         }
         this.move();
+        this.handler.getGameCamera().centerOnEntity(this);
     }
 
     render(context) {
         if (this.currentFrame == null) {
-          context.drawImage(Assets.player, this.x, this.y, 33, 48);  
-        } else {
-          context.drawImage(this.currentFrame, this.x, this.y, 33, 48); 
+            this.currentFrame = Assets.player;
         }
+    
+        context.drawImage(this.currentFrame, 
+                            this.x - this.handler.getGameCamera().xOffSet, 
+                            this.y - this.handler.getGameCamera().yOffSet, 
+                            33, 
+                            48); 
     }
 }
 

@@ -27,6 +27,18 @@ class Handler {
         return this.world;
     }
 
+    getWidth() {
+        return this.game.width;
+    }
+
+    getHeight() {
+        return this.game.height;
+    }
+
+    getGameCamera() {
+        return this.game.gameCamera;
+    }
+
 }
 
 export {Handler}
