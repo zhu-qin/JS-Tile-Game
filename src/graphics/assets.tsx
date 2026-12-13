@@ -1,4 +1,5 @@
 import {Images} from './images.tsx';
+import {Tile} from '../tiles/tile.tsx';
 
 const Assets = {
     playerWidth: 165,
@@ -14,9 +15,12 @@ const Assets = {
     playerDownRight: [],
     playerDownLeft: [],
 
+    grass: null,
+    rock: null,
+    dirt: null,
+
 
     init: function() {
-
         for(let i = 0; i < 7; i++) {
             Assets.playerUp[i] = Assets.crop(Images.player, i*Assets.playerWidth, 4*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
             Assets.playerDown[i] = Assets.crop(Images.player,i*Assets.playerWidth, 0*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
@@ -27,7 +31,8 @@ const Assets = {
             Assets.playerDownRight[i] = Assets.crop(Images.player, i*Assets.playerWidth, 7*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
             Assets.playerDownLeft[i] = Assets.crop(Images.player, i*Assets.playerWidth, 1*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
         }
-
+        Assets.createTiles();
+        Tile.init();
         Assets.player = Assets.crop(Images.player,0, 0, 165, 240)
     },
 
@@ -41,6 +46,14 @@ const Assets = {
         const croppedImage = new Image();
         croppedImage.src = canvas.toDataURL('image/png');
         return croppedImage;
+    },
+
+    createTiles: function() {
+		
+        Assets.grass = Assets.crop(Images.tiles, 16, 80, 16, 16);
+        Assets.rock = Assets.crop(Images.tiles, 16, 128, 16, 16);
+        Assets.dirt = Assets.crop(Images.tiles, 16, 96, 16, 16);
+   
     }
 }
 

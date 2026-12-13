@@ -9,7 +9,9 @@ const Images = {
   loadImages: function(context, startFunction) {
     Images.loading = 0;
     imageFiles.forEach((imageName) => {
+      
       let img = new Image();
+
       img.onload = function () {
         Images[imageName] = img;
         Images.loading += 1;

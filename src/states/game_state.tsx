@@ -14,10 +14,12 @@ class GameState extends State {
     }
 
     tick() {    
+        this.world.tick();
         this.player.tick();
     }
 
     render(context) {
+        this.world.render(context);
         this.player.render(context);
     }
 }
