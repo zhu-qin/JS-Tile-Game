@@ -1,21 +1,101 @@
 import {Creature} from './creature.tsx';
 import { Assets } from '../../graphics/assets.tsx';
+import { Animation } from '../../graphics/animation.tsx';
  
 class Player extends Creature {
+    animateUp: Animation = null;
+    animateDown: Animation = null;
+    animateLeft: Animation = null;
+    animateRight: Animation = null;
 
-    handler: Handler;
+    animateUpRight: Animation = null;
+    animateUpLeft: Animation = null;
+    animateDownRight: Animation = null;
+    animateDownLeft: Animation = null;
+
+    lastFrame: Image = null;
+    currentFrame: Image = null;
 
     constructor(handler, x, y ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
         this.width = 44;
+
+        this.animateUp = new Animation(50, Assets.playerUp);
+        this.animateDown = new Animation(50, Assets.playerDown);
+        this.animateLeft = new Animation(50, Assets.playerLeft);
+        this.animateRight = new Animation(50, Assets.playerRight);
+
+        this.animateUpRight = new Animation(50, Assets.playerUpRight);
+        this.animateUpLeft = new Animation(50, Assets.playerUpLeft);
+        this.animateDownRight = new Animation(50, Assets.playerDownRight);
+        this.animateDownLeft = new Animation(50, Assets.playerDownLeft);
+    }
+
+    setCurrentFrame() {
+        if (this.xMove > 0 && this.yMove > 0) {
+            this.currentFrame = this.animateDownRight.getCurrentFrame();
+        } else if (this.xMove < 0 && this.yMove > 0) {
+            this.currentFrame = this.animateDownLeft.getCurrentFrame();
+        } else if (this.xMove > 0 && this.yMove < 0) {
+            this.currentFrame = this.animateUpRight.getCurrentFrame();
+        } else if (this.xMove < 0 && this.yMove < 0) {
+            this.currentFrame = this.animateUpLeft.getCurrentFrame();
+        } else if (this.xMove > 0) {
+            this.currentFrame = this.animateRight.getCurrentFrame();
+        } else if (this.xMove < 0) {
+            this.currentFrame = this.animateLeft.getCurrentFrame();
+        } else if (this.yMove < 0) {
+            this.currentFrame = this.animateUp.getCurrentFrame();
+        } else if (this.yMove > 0) {
+            this.currentFrame = this.animateDown.getCurrentFrame();
+        }
+        
+        this.lastFrame = this.currentFrame;
+
+
+        if (this.yMove == 0 && this.xMove == 0) {
+            this.currentFrame = this.lastFrame
+        }
     }
 
     tick() {
-        // this.move();
+        this.animateDown.tick();
+		this.animateUp.tick();
+		this.animateLeft.tick();
+		this.animateRight.tick();
+		
+		this.animateUpRight.tick();
+		this.animateUpLeft.tick();
+		this.animateDownRight.tick();
+		this.animateDownLeft.tick();
+
+        this.setCurrentFrame();
+
+
+        this.xMove = 0;
+        this.yMove = 0;
+        
+        if (this.handler.getKeyManager().getDirection().up) {     
+            this.yMove = -this.speed;
+        }
+        if (this.handler.getKeyManager().getDirection().down) {     
+            this.yMove = this.speed;
+        }   
+        if (this.handler.getKeyManager().getDirection().left) {     
+            this.xMove = -this.speed;
+        }   
+        if (this.handler.getKeyManager().getDirection().right) {     
+            this.xMove = this.speed;
+        }
+        this.move();
     }
 
     render(context) {
-        context.drawImage(Assets.player, this.x, this.y, 60, 60);
+        if (this.currentFrame == null) {
+          context.drawImage(Assets.player, this.x, this.y, 33, 48);  
+        } else {
+          context.drawImage(this.currentFrame, this.x, this.y, 33, 48); 
+        }
     }
 }
 

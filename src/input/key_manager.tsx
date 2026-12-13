@@ -1,0 +1,40 @@
+import {Handler} from '../handler.tsx'
+
+class KeyManager {
+    keys: Record<string, boolean> = {};
+    direction: Record<string, boolean> = {};
+    handler: Handler;
+
+    constructor(handler: Handler) {
+        this.handler = handler;
+        this.init();
+    }
+
+    init() {
+        window.addEventListener('keydown', (event) => {
+            this.keys[event.key] = true;
+        });
+
+        window.addEventListener('keyup', (event) => {
+            this.keys[event.key] = false;
+        });
+    }
+
+
+    tick() {
+        this.direction["up"] = this.keys["w"];
+        this.direction["down"] = this.keys["s"];
+        this.direction["left"] = this.keys["a"];
+        this.direction["right"] = this.keys["d"];
+    }
+
+    getDirection() {
+        return this.direction;
+    }
+
+    render(context) {
+
+    }
+}
+
+export {KeyManager}

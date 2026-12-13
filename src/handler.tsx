@@ -1,6 +1,8 @@
 class Handler {
 
     game: Game;
+    keyManager: KeyManager;
+
     constructor(game: Game) {
         this.game = game;
     }
@@ -11,6 +13,18 @@ class Handler {
 
     getContext(): Context {
         return this.game.context;
+    }
+
+    getKeyManager(): KeyManager {
+        return this.game.keyManager;
+    } 
+
+    setWorld(world: World) {
+        this.world = world;
+    }
+
+    getWorld() {
+        return this.world;
     }
 
 }

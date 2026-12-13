@@ -1,7 +1,33 @@
 import {Images} from './images.tsx';
 
 const Assets = {
+    playerWidth: 165,
+    playerHeight: 240,
+
+    playerUp: [],
+    playerDown: [],
+    playerLeft:[],
+    playerRight: [],
+
+    playerUpRight:[],
+    playerUpLeft:[],
+    playerDownRight: [],
+    playerDownLeft: [],
+
+
     init: function() {
+
+        for(let i = 0; i < 7; i++) {
+            Assets.playerUp[i] = Assets.crop(Images.player, i*Assets.playerWidth, 4*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
+            Assets.playerDown[i] = Assets.crop(Images.player,i*Assets.playerWidth, 0*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
+            Assets.playerLeft[i] = Assets.crop(Images.player, i*Assets.playerWidth, 2*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
+            Assets.playerRight[i] = Assets.crop(Images.player, i*Assets.playerWidth, 6*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
+            Assets.playerUpRight[i] = Assets.crop(Images.player, i*Assets.playerWidth, 5*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
+            Assets.playerUpLeft[i] = Assets.crop(Images.player, i*Assets.playerWidth, 3*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
+            Assets.playerDownRight[i] = Assets.crop(Images.player, i*Assets.playerWidth, 7*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
+            Assets.playerDownLeft[i] = Assets.crop(Images.player, i*Assets.playerWidth, 1*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
+        }
+
         Assets.player = Assets.crop(Images.player,0, 0, 165, 240)
     },
 

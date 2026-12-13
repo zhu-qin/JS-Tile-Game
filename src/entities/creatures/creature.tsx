@@ -8,8 +8,8 @@ class Creature extends Entity {
     static DEFAULT_CREATURE_HEIGHT: number = 64;
 
     speed: number;
-    xMove: number;
-    yMove: number;
+    xMove: number = 0;
+    yMove: number = 0;
 
 
     constructor(handler: Handler, x: number, y: number, width: number, height: number) {
@@ -23,12 +23,10 @@ class Creature extends Entity {
     }
 
     moveX() {
-        this.xMove = Creature.DEFAULT_SPEED;
         this.x += this.xMove;
     }
 
     moveY() {
-        this.yMove = Creature.DEFAULT_SPEED;
         this.y += this.yMove;
     }
 
