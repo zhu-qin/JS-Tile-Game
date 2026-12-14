@@ -21,6 +21,12 @@ class Player extends Creature {
         this.width = 33;
         this.height = 48;
 
+        this.bounds.x = 8;
+        this.bounds.y = 20;
+        this.bounds.width = this.width - this.bounds.x*2;
+        this.bounds.height = this.height - this.bounds.y;
+
+
         this.animateUp = new Animation(50, Assets.playerUp);
         this.animateDown = new Animation(50, Assets.playerDown);
         this.animateLeft = new Animation(50, Assets.playerLeft);
@@ -30,6 +36,8 @@ class Player extends Creature {
         this.animateUpLeft = new Animation(50, Assets.playerUpLeft);
         this.animateDownRight = new Animation(50, Assets.playerDownRight);
         this.animateDownLeft = new Animation(50, Assets.playerDownLeft);
+
+
     }
 
     setCurrentFrame() {
@@ -101,6 +109,12 @@ class Player extends Creature {
                             this.y - this.handler.getGameCamera().yOffSet, 
                             33, 
                             48); 
+
+        context.fillStyle = "red";
+        context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,
+                        this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
+                        this.bounds.width, 
+                        this.bounds.height);
     }
 }
 

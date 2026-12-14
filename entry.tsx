@@ -68,3 +68,19 @@ class Entry {
 
 
 let entry = new Entry();
+
+function intersect(rectA, rectB) {
+  return (
+    rectA.x < rectB.x + rectB.width &&
+    rectA.x + rectA.width > rectB.x &&
+    rectA.y < rectB.y + rectB.height &&
+    rectA.y + rectA.height > rectB.y
+  );
+}
+
+// Example usage:
+const box1 = { x: 10, y: 10, width: 50, height: 50 };
+const box2 = { x: 40, y: 40, width: 50, height: 50 };
+
+console.log(intersect(box1, box2))
+console.log(intersect(box2, box1))
