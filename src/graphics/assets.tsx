@@ -19,6 +19,8 @@ const Assets = {
     rock: null,
     dirt: null,
 
+    tree: null,
+
 
     init: function() {
         for(let i = 0; i < 7; i++) {
@@ -32,11 +34,16 @@ const Assets = {
             Assets.playerDownLeft[i] = Assets.crop(Images.player, i*Assets.playerWidth, 1*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
         }
         Assets.createTiles();
+       
+    
+        Assets.player = Assets.crop(Images.player,0, 0, 165, 240);
+        Assets.tree = Assets.crop(Images.tree, 0, 0, 265, 525);
+      
         Tile.init();
-        Assets.player = Assets.crop(Images.player,0, 0, 165, 240)
     },
 
     crop: function(image: Image, x: number, y: number, width: number, height: number): Image {
+        
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d')!;
             canvas.width = width;

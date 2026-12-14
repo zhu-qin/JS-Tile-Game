@@ -107,8 +107,8 @@ class Player extends Creature {
         context.drawImage(this.currentFrame, 
                             this.x - this.handler.getGameCamera().xOffSet, 
                             this.y - this.handler.getGameCamera().yOffSet, 
-                            33, 
-                            48); 
+                            this.width, 
+                            this.height); 
 
         context.fillStyle = "red";
         context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,

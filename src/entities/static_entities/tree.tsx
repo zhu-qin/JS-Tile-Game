@@ -1,17 +1,30 @@
 import {StaticEntity} from './static_entities.tsx';
+import {Assets} from "../../graphics/assets.tsx";
 
 class Tree extends StaticEntity {
     constructor(handler: Handler, x: number, y: number) {
-        super(handler, x, y, 64, 64);
-        this.handler.tree = this;
+        super(handler, x, y, 50, 100);
+        this.width = 50;
+        this.height = 100;
+        this.bounds.x = 8;
+        this.bounds.y = 70;
+        this.bounds.width = 50 - this.bounds.x*2;
+        this.bounds.height = 30;
     }
 
 
     tick() {
-
+        
     }
 
     render(context) {
+        context.drawImage(Assets.tree, this.x - this.handler.getGameCamera().xOffSet,
+                                        this.y  - this.handler.getGameCamera().yOffSet,
+                                        this.width,
+                                        this.height
+                                        );
+
+
         context.fillStyle = "red";
         context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,
                         this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
