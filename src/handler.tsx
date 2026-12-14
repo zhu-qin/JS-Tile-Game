@@ -39,6 +39,10 @@ class Handler {
         return this.game.gameCamera;
     }
 
+    getEntityManager() {
+        return this.world.entityManager;
+    }
+
 }
 
 export {Handler}

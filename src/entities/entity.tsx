@@ -26,8 +26,18 @@ class Entity {
         return new Rectangle(this.x + this.bounds.x + xPositionChange, this.y +this.bounds.y + yPositionChange, this.bounds.width, this.bounds.height);
     }
 
-    checkCollisionWithOtherEntity(entity: Entity, xPositionChange, yPositionChange) {
-        return this.getCollisionBounds(xPositionChange, yPositionChange).intersects(entity.getCollisionBounds(0, 0));
+    checkCollisionWithOtherEntities(xPositionChange, yPositionChange) {
+        let entities = this.handler.getEntityManager().getEntities();
+        for (let i = 0; i < entities.length; i++) {
+            if (entities[i] === this) {
+                continue;
+            }
+
+            if (this.getCollisionBounds(xPositionChange, yPositionChange).intersects(entities[i].getCollisionBounds(0, 0))) {
+                return true;
+            }
+        }
+        return false;
     }
     
 

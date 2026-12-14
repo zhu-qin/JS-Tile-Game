@@ -1,5 +1,8 @@
 import {WorldOne} from './world_one.tsx';
 import {Tile} from '../tiles/tile.tsx';
+import {EntityManager} from "../entities/entity_manager.tsx";
+import {Tree} from "../entities/static_entities/tree.jsx";
+
 
 class World {
     handler: Handler;
@@ -11,9 +14,26 @@ class World {
     spawnY: number;
     worldString: string;
 
+    entityManager: EntityManager;
+
     constructor(handler: Handler) {
         this.handler = handler
         this.loadWorld(WorldOne);
+        this.entityManager = new EntityManager(handler);
+    }
+
+    addPlayer(player: Player) {
+        this.player = player;
+        this.player.x = this.spawnX;
+        this.player.y = this.spawnY;
+        this.entityManager.addPlayer(this.player);
+    }
+
+    createStaticEntities() {
+        this.entityManager.addEntity(new Tree(this.handler, 250, 250))
+        this.entityManager.addEntity(new Tree(this.handler, 300, 250))
+        this.entityManager.addEntity(new Tree(this.handler, 250, 350))
+        this.entityManager.addEntity(new Tree(this.handler, 400, 450))
     }
 
     loadWorld(world) {
@@ -41,7 +61,7 @@ class World {
     }   
 
     tick() {
-
+        this.entityManager.tick();
     }
 
     render(context) {
@@ -54,6 +74,8 @@ class World {
                     y*Tile.TILE_HEIGHT - this.handler.getGameCamera().yOffSet);
             }
         }
+
+        this.entityManager.render(context);
     }
 }
 

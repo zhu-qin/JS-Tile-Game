@@ -14,8 +14,6 @@ class Rectangle {
                 return true;
             }
         }
-
-
         return false;
     }
 }
