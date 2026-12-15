@@ -11,11 +11,10 @@ class GameState extends State {
     constructor(handler: Handler) {
         super(handler)
         this.world = new World(handler);
-        this.player = new Player(handler, 0, 0);
-
-        this.world.addPlayer(this.player);
         this.world.createStaticEntities();
-        handler.setWorld(this.world);
+        this.player = new Player(handler, 0, 0);
+        this.world.addPlayer(this.player);
+       
     }
 
     tick() {    

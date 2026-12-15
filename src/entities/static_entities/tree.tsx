@@ -1,4 +1,4 @@
-import {StaticEntity} from './static_entities.tsx';
+import {StaticEntity} from './static_entity.tsx';
 import {Assets} from "../../graphics/assets.tsx";
 
 class Tree extends StaticEntity {

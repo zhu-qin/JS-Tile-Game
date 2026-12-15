@@ -3,6 +3,7 @@ import {Creature} from './creature.tsx';
 class Zombie extends Creature { 
     constructor(handler: Handler, x: number, y: number, width: number, height: number ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
+        
     }
 
     calculateDistanceFromPlayer() {
@@ -15,6 +16,8 @@ class Zombie extends Creature {
             this.xMove = (dx/distance)*2;
             this.yMove = (dy/distance)*2;
         }
+
+
 
         // let ratio = Math.abs(dx/dy);
 
@@ -33,6 +36,9 @@ class Zombie extends Creature {
 
     }
 
+
+
+
     tick() {
         this.calculateDistanceFromPlayer();
         this.move()
@@ -44,6 +50,12 @@ class Zombie extends Creature {
                         this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
                         this.bounds.width, 
                         this.bounds.height);
+
+                        context.fillStyle = "blue";
+        context.fillRect(this.x   - this.handler.getGameCamera().xOffSet,
+                        this.y  - this.handler.getGameCamera().yOffSet, 
+                        4, 
+                        4);
     }
 }
 

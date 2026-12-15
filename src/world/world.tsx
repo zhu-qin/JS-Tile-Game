@@ -4,6 +4,8 @@ import {EntityManager} from "../entities/entity_manager.tsx";
 import {Tree} from "../entities/static_entities/tree.tsx";
 import {Zombie} from "../entities/creatures/zombie.tsx";
 
+import { CollisionBox } from '../enemy_pathing_code/collision_box.tsx';
+
 
 class World {
     handler: Handler;
@@ -16,11 +18,14 @@ class World {
     worldString: string;
 
     entityManager: EntityManager;
+    collisionBox: CollisionBox;
 
     constructor(handler: Handler) {
         this.handler = handler
+        this.handler.setWorld(this);
         this.loadWorld(WorldOne);
         this.entityManager = new EntityManager(handler);
+        this.collisionBox = new CollisionBox(handler);
     }
 
     addPlayer(player: Player) {
@@ -65,6 +70,7 @@ class World {
 
     tick() {
         this.entityManager.tick();
+        this.collisionBox.tick();
     }
 
     render(context) {
@@ -78,6 +84,7 @@ class World {
             }
         }
 
+        this.collisionBox.render(context);
         this.entityManager.render(context);
     }
 }
