@@ -1,7 +1,8 @@
 import {WorldOne} from './world_one.tsx';
 import {Tile} from '../tiles/tile.tsx';
 import {EntityManager} from "../entities/entity_manager.tsx";
-import {Tree} from "../entities/static_entities/tree.jsx";
+import {Tree} from "../entities/static_entities/tree.tsx";
+import {Zombie} from "../entities/creatures/zombie.tsx";
 
 
 class World {
@@ -34,6 +35,8 @@ class World {
         this.entityManager.addEntity(new Tree(this.handler, 300, 250))
         this.entityManager.addEntity(new Tree(this.handler, 250, 350))
         this.entityManager.addEntity(new Tree(this.handler, 400, 450))
+
+        this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
     }
 
     loadWorld(world) {
@@ -70,8 +73,8 @@ class World {
                 let tileToRender = this.getTile(x,y)
            
                 tileToRender.render(context, 
-                    x*Tile.TILE_WIDTH - this.handler.getGameCamera().xOffSet, 
-                    y*Tile.TILE_HEIGHT - this.handler.getGameCamera().yOffSet);
+                    Math.floor(x*Tile.TILE_WIDTH - this.handler.getGameCamera().xOffSet), 
+                    Math.floor(y*Tile.TILE_HEIGHT - this.handler.getGameCamera().yOffSet));
             }
         }
 

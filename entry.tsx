@@ -47,6 +47,7 @@ function App() {
       <button onClick={() => entry.game.start()}>Start Game</button>
       <button onClick={() => entry.game.stop()}>Stop Game</button>
     </div>
+ 
   );
 }
 

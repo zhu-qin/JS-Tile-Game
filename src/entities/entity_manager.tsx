@@ -12,6 +12,10 @@ class EntityManager {
         return this.entities;
     }
 
+    getPlayer() {
+        return this.player;
+    }
+ 
     addPlayer(player: Player) {
         this.player = player;
         this.entities.push(player);

@@ -56,9 +56,10 @@ const Assets = {
     },
 
     createTiles: function() {
+        // Assets.grass = Assets.crop(Images.grass_tiles, 142, 142, 75, 75);
 		
         Assets.grass = Assets.crop(Images.tiles, 16, 80, 16, 16);
-        Assets.rock = Assets.crop(Images.tiles, 16, 128, 16, 16);
+        Assets.rock = Assets.crop(Images.tiles, 176, 128, 16, 16);
         Assets.dirt = Assets.crop(Images.tiles, 16, 96, 16, 16);
    
     }

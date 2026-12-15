@@ -7,6 +7,9 @@ import { KeyManager } from './input/key_manager.tsx';
 import { GameCamera } from './graphics/game_camera.tsx';
 
 
+
+
+
 class Game {
     canvas: HTMLCanvasElement;
     context: CanvasRenderingContext2D;
@@ -32,8 +35,8 @@ class Game {
         }
 
         this.canvas = canvasEl;
-        this.canvas.width = this.width;
-        this.canvas.height = this.height;
+        // this.canvas.width = this.width;
+        // this.canvas.height = this.height;
 
         const ctx = this.canvas.getContext("2d");
         if (!ctx) {
@@ -46,8 +49,6 @@ class Game {
         this.keyManager = new KeyManager(this.handler);
         this.gameState = new GameState(this.handler);
       
-        
-
         State.setState(this.gameState);
     }
 
@@ -92,7 +93,16 @@ class Game {
 
     render() {
         this.context.clearRect(0, 0, this.width, this.height);
+        this.context.save();
+        this.context.beginPath();
+        this.context.rect(0,0, this.width, this.height - Handler.UI_HEIGHT);
+        this.context.clip();
+
         this.gameState.render(this.context);
+
+        this.context.restore();
+
+
     }
 }
 

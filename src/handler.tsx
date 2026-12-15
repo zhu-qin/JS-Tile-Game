@@ -1,5 +1,11 @@
 class Handler {
 
+
+    static GAME_HEIGHT: number = 600;
+    static GAME_WIDTH: number = 800;
+    static UI_HEIGHT: number = 100;
+
+
     game: Game;
     keyManager: KeyManager;
 

@@ -7,8 +7,8 @@ class Tile {
     static rock: Tile;
     static dirt: Tile;
 
-    static TILE_WIDTH: number = 64;
-    static TILE_HEIGHT: number = 64;
+    static TILE_WIDTH: number = 48;
+    static TILE_HEIGHT: number = 48;
 
     texture: Image;
     id: number;
@@ -33,7 +33,31 @@ class Tile {
     }
 
     render(context: Context, x: number, y: number) {
-        context.drawImage(this.texture, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
+        if (this.isSolid) {
+           context.drawImage(this.texture, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT); 
+        }
+     
+
+
+        context.strokeStyle = 'red'; 
+        context.lineWidth = 1;
+        
+        for (let i = 0; i < 6; i ++) {
+            for (let j = 0; j < 6; j ++) {
+                // context.strokeRect(x + i*8, y + j*8, Tile.TILE_WIDTH/6, Tile.TILE_HEIGHT/6);
+            }
+        }
+
+
+        if (this.isSolid) {
+            for (let i = -3; i < 9; i ++) {
+                for (let j = -3; j < 9; j ++) {
+                    context.strokeStyle = 'blue'; 
+                    context.strokeRect(x + i*8, y + j*8, Tile.TILE_WIDTH/6, Tile.TILE_HEIGHT/6);
+                }
+            }
+        }
+        // context.strokeRect(x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
     }
 
 }

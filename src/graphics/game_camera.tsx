@@ -1,4 +1,5 @@
 import {Tile} from '../tiles/tile.tsx';
+import {Handler} from '../handler.tsx';
 
 class GameCamera {
 
@@ -29,8 +30,8 @@ class GameCamera {
 
         if (this.yOffSet < 0) {
             this.yOffSet = 0;
-        } else if (this.yOffSet > this.handler.getWorld().gameHeight*Tile.TILE_HEIGHT - this.handler.getHeight()) {
-            this.yOffSet = this.handler.getWorld().gameHeight*Tile.TILE_HEIGHT- this.handler.getHeight();
+        } else if (this.yOffSet > this.handler.getWorld().gameHeight*Tile.TILE_HEIGHT - this.handler.getHeight() + Handler.UI_HEIGHT) {
+            this.yOffSet = this.handler.getWorld().gameHeight*Tile.TILE_HEIGHT- this.handler.getHeight() + Handler.UI_HEIGHT;
         }
     }
 

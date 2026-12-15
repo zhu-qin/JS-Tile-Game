@@ -6,10 +6,10 @@ class Tree extends StaticEntity {
         super(handler, x, y, 50, 100);
         this.width = 50;
         this.height = 100;
-        this.bounds.x = 8;
+        this.bounds.x = 10;
         this.bounds.y = 70;
         this.bounds.width = 50 - this.bounds.x*2;
-        this.bounds.height = 30;
+        this.bounds.height = 20;
     }
 
 
