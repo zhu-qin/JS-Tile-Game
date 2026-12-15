@@ -49,6 +49,10 @@ class Handler {
         return this.world.entityManager;
     }
 
+    getCollisionBox() {
+        return this.world.collisionBox;
+    }
+
 }
 
 export {Handler}

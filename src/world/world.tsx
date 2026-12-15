@@ -69,8 +69,9 @@ class World {
     }   
 
     tick() {
-        this.entityManager.tick();
         this.collisionBox.tick();
+        this.entityManager.tick();
+        // this.collisionBox.tick();
     }
 
     render(context) {
