@@ -1,12 +1,72 @@
 import {Creature} from './creature.tsx';
+import { Assets } from '../../graphics/assets.tsx';
+import { Animation } from '../../graphics/animation.tsx';
 
 
 class Zombie extends Creature { 
 
     pathToPlayer: number[][];
+    animateUp: Animation = null;
+    animateDown: Animation = null;
+    animateLeft: Animation = null;
+    animateRight: Animation = null;
+
+    animateUpRight: Animation = null;
+    animateUpLeft: Animation = null;
+    animateDownRight: Animation = null;
+    animateDownLeft: Animation = null;
+
+    lastFrame: Image = null;
+    currentFrame: Image = null;
 
     constructor(handler: Handler, x: number, y: number, width: number, height: number ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
+        this.speed = 3;
+
+        // this.width = 32;
+        // this.height = 48;
+
+        this.bounds.x = 4;
+        this.bounds.y = 4;
+        this.bounds.width = this.width - this.bounds.x*2;
+        this.bounds.height = 24;
+
+
+        this.animateUp = new Animation(50, Assets.enemyUp);
+        this.animateDown = new Animation(50, Assets.enemyDown);
+        this.animateLeft = new Animation(50, Assets.enemyLeft);
+        this.animateRight = new Animation(50, Assets.enemyRight);
+
+        this.animateUpRight = new Animation(50, Assets.enemyUpRight);
+        this.animateUpLeft = new Animation(50, Assets.enemyUpLeft);
+        this.animateDownRight = new Animation(50, Assets.enemyDownRight);
+        this.animateDownLeft = new Animation(50, Assets.enemyDownLeft);
+    }
+
+      setCurrentFrame() {
+        if (this.xMove > 0 && this.yMove > 0) {
+            this.currentFrame = this.animateDownRight.getCurrentFrame();
+        } else if (this.xMove < 0 && this.yMove > 0) {
+            this.currentFrame = this.animateDownLeft.getCurrentFrame();
+        } else if (this.xMove > 0 && this.yMove < 0) {
+            this.currentFrame = this.animateUpRight.getCurrentFrame();
+        } else if (this.xMove < 0 && this.yMove < 0) {
+            this.currentFrame = this.animateUpLeft.getCurrentFrame();
+        } else if (this.xMove > 0) {
+            this.currentFrame = this.animateRight.getCurrentFrame();
+        } else if (this.xMove < 0) {
+            this.currentFrame = this.animateLeft.getCurrentFrame();
+        } else if (this.yMove < 0) {
+            this.currentFrame = this.animateUp.getCurrentFrame();
+        } else if (this.yMove > 0) {
+            this.currentFrame = this.animateDown.getCurrentFrame();
+        }
+        
+        this.lastFrame = this.currentFrame;
+
+        if (this.yMove == 0 && this.xMove == 0) {
+            this.currentFrame = this.lastFrame
+        }
     }
 
  setXMoveAndYMove() {
@@ -40,25 +100,58 @@ class Zombie extends Creature {
     }
 
     if (distance > 0) {
-        this.xMove = dx / distance;
-        this.yMove = dy / distance;
+        const roundedX = Math.round((dx / distance)*this.speed) / 2;
+        const roundedY = Math.round((dy / distance)*this.speed) / 2;
+
+        this.xMove = roundedX;
+        this.yMove = roundedY;
     }
 }
 
 
 
     tick() {
+        this.animateDown.tick();
+		this.animateUp.tick();
+		this.animateLeft.tick();
+		this.animateRight.tick();
+		
+		this.animateUpRight.tick();
+		this.animateUpLeft.tick();
+		this.animateDownRight.tick();
+		this.animateDownLeft.tick();
+
+        this.setCurrentFrame();
+
+
+
+
+
         this.pathToPlayer = this.handler.getCollisionBox().findPathFromEntityToPlayer(this);
         this.setXMoveAndYMove()
         this.move();
     }
 
     render(context) {
-        context.fillStyle = "red";
-        context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,
-                        this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
-                        this.bounds.width, 
-                        this.bounds.height)
+        if (this.currentFrame == null) {
+            this.currentFrame = Assets.player;
+        }
+
+        let width = 32;
+        let height = 48;
+    
+        context.drawImage(this.currentFrame, 
+                            this.x - this.handler.getGameCamera().xOffSet, 
+                            this.y - 12 - this.handler.getGameCamera().yOffSet, 
+                            width, 
+                            height); 
+
+
+        // context.fillStyle = "red";
+        // context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,
+        //                 this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
+        //                 this.bounds.width, 
+        //                 this.bounds.height)
     }
 }
 

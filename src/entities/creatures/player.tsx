@@ -1,6 +1,7 @@
 import {Creature} from './creature.tsx';
 import { Assets } from '../../graphics/assets.tsx';
 import { Animation } from '../../graphics/animation.tsx';
+import { PlayerFireBall } from '../projectiles/player_fireball.tsx';
  
 class Player extends Creature {
     animateUp: Animation = null;
@@ -13,12 +14,14 @@ class Player extends Creature {
     animateDownRight: Animation = null;
     animateDownLeft: Animation = null;
 
+    directionBasedOnMove: string = "D";
+
     lastFrame: Image = null;
     currentFrame: Image = null;
 
     constructor(handler, x, y ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
-        this.width = 33;
+        this.width = 32;
         this.height = 48;
 
         this.bounds.x = 8;
@@ -42,20 +45,28 @@ class Player extends Creature {
 
     setCurrentFrame() {
         if (this.xMove > 0 && this.yMove > 0) {
+            this.directionBasedOnMove = "DR"
             this.currentFrame = this.animateDownRight.getCurrentFrame();
         } else if (this.xMove < 0 && this.yMove > 0) {
+            this.directionBasedOnMove = "DL"
             this.currentFrame = this.animateDownLeft.getCurrentFrame();
         } else if (this.xMove > 0 && this.yMove < 0) {
+            this.directionBasedOnMove = "UP"
             this.currentFrame = this.animateUpRight.getCurrentFrame();
         } else if (this.xMove < 0 && this.yMove < 0) {
+            this.directionBasedOnMove = "UL"
             this.currentFrame = this.animateUpLeft.getCurrentFrame();
         } else if (this.xMove > 0) {
+            this.directionBasedOnMove = "R"
             this.currentFrame = this.animateRight.getCurrentFrame();
         } else if (this.xMove < 0) {
+            this.directionBasedOnMove = "L"
             this.currentFrame = this.animateLeft.getCurrentFrame();
         } else if (this.yMove < 0) {
+            this.directionBasedOnMove = "U"
             this.currentFrame = this.animateUp.getCurrentFrame();
         } else if (this.yMove > 0) {
+            this.directionBasedOnMove = "D"
             this.currentFrame = this.animateDown.getCurrentFrame();
         }
         
@@ -66,7 +77,20 @@ class Player extends Creature {
         }
     }
 
+
+    checkFireBallInput() {
+        let isFiring = this.handler.getKeyManager().isFiring;
+
+        if (isFiring) {
+            let fireBall = new PlayerFireBall(this.handler, this.x, this.y);
+            fireBall.setDirection(this.directionBasedOnMove);
+            this.handler.getEntityManager().addProjectile(fireBall);
+        }
+    }
+
+
     tick() {
+        this.checkFireBallInput();
         this.animateDown.tick();
 		this.animateUp.tick();
 		this.animateLeft.tick();

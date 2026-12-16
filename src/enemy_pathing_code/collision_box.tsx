@@ -190,10 +190,23 @@ aStar2(grid, start, goal) {
     return (dx + dy) + (Math.SQRT2 - 2) * Math.min(dx, dy);
   };
 
-  const isWalkable = (x, y) =>
-    x >= 0 && x < cols &&
-    y >= 0 && y < rows &&
-    (grid[x][y] === 0 || grid[x][y] === 3);
+  const isWalkable = (x, y) => {
+   
+    let inbounds = x >= 0 && x < cols && y >= 0 && y < rows
+
+    if (inbounds && grid[x][y] === 0) {
+        return true;
+    }
+
+    if (inbounds && grid[x][y] === 3) {
+        return true;
+    }
+
+    return false;
+
+  }
+
+
 
   openSet.push({
     x: start.x,

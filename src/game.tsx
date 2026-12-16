@@ -90,7 +90,6 @@ class Game {
             const elapsed = timestamp - this.lastFrameTime;
             if (elapsed < this.fpsInterval) return;
 
-            // Keep timing steady without letting frames pile up
             this.lastFrameTime = timestamp - (elapsed % this.fpsInterval);
 
             this.tick();

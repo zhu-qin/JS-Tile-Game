@@ -1,6 +1,7 @@
 class EntityManager {
 
     entities: Entity[] = [];
+    projectiles: Entity[] = [];
     handler: Handler;
     player: Player;
 
@@ -10,6 +11,10 @@ class EntityManager {
 
     getEntities() {
         return this.entities;
+    }
+
+    addProjectile(entity: Entity) {
+        this.projectiles.push(entity);
     }
 
     getPlayer() {
@@ -34,11 +39,19 @@ class EntityManager {
         this.entities.forEach((entity) => {
             entity.tick();
         })
+        this.projectiles.forEach((entity) => {
+            entity.tick();
+        })
     }
 
     render(context) {
+
         this.entities.sort((a, b) => (a.y + a.height) - (b.y + b.height));
         this.entities.forEach((entity) => {
+            entity.render(context);
+        })
+
+        this.projectiles.forEach((entity) => {
             entity.render(context);
         })
     }

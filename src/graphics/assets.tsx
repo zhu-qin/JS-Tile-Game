@@ -9,11 +9,22 @@ const Assets = {
     playerDown: [],
     playerLeft:[],
     playerRight: [],
-
     playerUpRight:[],
     playerUpLeft:[],
     playerDownRight: [],
     playerDownLeft: [],
+
+    enemyWidth: 165,
+    enemyHeight: 240,
+
+    enemyUp: [],
+    enemyDown: [],
+    enemyLeft:[],
+    enemyRight: [],
+    enemyUpRight:[],
+    enemyUpLeft:[],
+    enemyDownRight: [],
+    enemyDownLeft: [],
 
     grass: null,
     rock: null,
@@ -23,7 +34,17 @@ const Assets = {
 
 
     init: function() {
-        for(let i = 0; i < 7; i++) {
+        this.createAnimationsForPlayer();
+        this.createAnimationsForEnemy();
+
+        Assets.createTiles();
+        Assets.tree = Assets.crop(Images.tree, 0, 0, 265, 525);
+      
+        Tile.init();
+    },
+
+    createAnimationsForPlayer() {
+            for(let i = 0; i < 7; i++) {
             Assets.playerUp[i] = Assets.crop(Images.player, i*Assets.playerWidth, 4*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
             Assets.playerDown[i] = Assets.crop(Images.player,i*Assets.playerWidth, 0*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
             Assets.playerLeft[i] = Assets.crop(Images.player, i*Assets.playerWidth, 2*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
@@ -33,14 +54,26 @@ const Assets = {
             Assets.playerDownRight[i] = Assets.crop(Images.player, i*Assets.playerWidth, 7*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
             Assets.playerDownLeft[i] = Assets.crop(Images.player, i*Assets.playerWidth, 1*Assets.playerHeight, Assets.playerWidth, Assets.playerHeight);
         }
-        Assets.createTiles();
-       
-    
-        Assets.player = Assets.crop(Images.player,0, 0, 165, 240);
-        Assets.tree = Assets.crop(Images.tree, 0, 0, 265, 525);
-      
-        Tile.init();
+         Assets.player = Assets.crop(Images.player,0, 0, 165, 240);
+
     },
+
+    createAnimationsForEnemy() {
+            for(let i = 0; i < 7; i++) {
+            Assets.enemyUp[i] = Assets.crop(Images.enemy, i*Assets.enemyWidth, 4*Assets.enemyHeight, Assets.enemyWidth, Assets.enemyHeight);
+            Assets.enemyDown[i] = Assets.crop(Images.enemy,i*Assets.enemyWidth, 0*Assets.enemyHeight, Assets.enemyWidth, Assets.enemyHeight);
+            Assets.enemyLeft[i] = Assets.crop(Images.enemy, i*Assets.enemyWidth, 2*Assets.enemyHeight, Assets.enemyWidth, Assets.enemyHeight);
+            Assets.enemyRight[i] = Assets.crop(Images.enemy, i*Assets.enemyWidth, 6*Assets.enemyHeight, Assets.enemyWidth, Assets.enemyHeight);
+            Assets.enemyUpRight[i] = Assets.crop(Images.enemy, i*Assets.enemyWidth, 5*Assets.enemyHeight, Assets.enemyWidth, Assets.enemyHeight);
+            Assets.enemyUpLeft[i] = Assets.crop(Images.enemy, i*Assets.enemyWidth, 3*Assets.enemyHeight, Assets.enemyWidth, Assets.enemyHeight);
+            Assets.enemyDownRight[i] = Assets.crop(Images.enemy, i*Assets.enemyWidth, 7*Assets.enemyHeight, Assets.enemyWidth, Assets.enemyHeight);
+            Assets.enemyDownLeft[i] = Assets.crop(Images.enemy, i*Assets.enemyWidth, 1*Assets.enemyHeight, Assets.enemyWidth, Assets.enemyHeight);
+        }
+         Assets.enemy = Assets.crop(Images.enemy,0, 0, 165, 240);
+
+    },
+
+
 
     crop: function(image: Image, x: number, y: number, width: number, height: number): Image {
         

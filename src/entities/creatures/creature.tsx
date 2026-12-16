@@ -20,19 +20,6 @@ class Creature extends Entity {
     }
 
     move() {
-        // let newBoundsX = new Rectangle(this.x + this.bounds.x + this.xMove, this.y + this.bounds.y, this.bounds.width, this.bounds.height);
-        // let newBoundsY = new Rectangle(this.x + this.bounds.x, this.y + this.bounds.y + this.yMove, this.bounds.width, this.bounds.height);
-
-        // let treeBounds = this.handler.tree.getCollisionBounds(0,0)
-
-        // if (!treeBounds.intersects(newBoundsX)) {
-        //     this.moveX();
-        // }
-        // if (!treeBounds.intersects(newBoundsY)) {
-        //     this.moveY();
-        // }
-
-
 		if (!this.checkCollisionWithOtherEntities( this.xMove,0)) {
 			this.moveX();
 		}
