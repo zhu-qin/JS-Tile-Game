@@ -37,9 +37,9 @@ class World {
 
     createStaticEntities() {
         this.loadStaticEntities();
-        this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
-        this.entityManager.addEntity(new Zombie(this.handler, 700, 500))
-        this.entityManager.addEntity(new Zombie(this.handler, 800, 800))
+        // this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
+        // this.entityManager.addEntity(new Zombie(this.handler, 700, 500))
+        // this.entityManager.addEntity(new Zombie(this.handler, 800, 800))
     }
 
     loadWorld(world) {

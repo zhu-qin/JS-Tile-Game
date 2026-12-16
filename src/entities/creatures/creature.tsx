@@ -19,23 +19,29 @@ class Creature extends Entity {
         this.speed = Creature.DEFAULT_SPEED;
     }
 
-    move() {
+    move(conditionalFunction: () => void) {
 		if (!this.checkCollisionWithOtherEntities( this.xMove,0)) {
-			this.moveX();
-		}
+			this.moveX(conditionalFunction);
+		} else if (conditionalFunction) {
+            conditionalFunction()
+        }
 		
 		if (!this.checkCollisionWithOtherEntities(0,this.yMove) ) {
-			this.moveY();
-		}
+			this.moveY(conditionalFunction);
+		} else if (conditionalFunction) {
+            conditionalFunction()
+        }
 	}
 
-    moveX() {
+    moveX(conditionalFunction: () => void) {
         if(this.xMove > 0) { // moving right. check top right corner and bottom right corner
             let tempX = Math.floor((this.x + this.xMove + this.bounds.x + this.bounds.width)/Tile.TILE_WIDTH);
             let topY = Math.floor((this.y + this.bounds.y)/Tile.TILE_HEIGHT)
             let bottomY = Math.floor((this.y + this.bounds.y + this.bounds.height)/Tile.TILE_HEIGHT)
             if (!this.collisionWithTile(tempX, topY) && !this.collisionWithTile(tempX,bottomY)) {
                 this.x += this.xMove;
+            } else if (conditionalFunction) {
+                conditionalFunction()
             }
         }
 
@@ -45,17 +51,21 @@ class Creature extends Entity {
             let bottomY = Math.floor((this.y + this.bounds.y + this.bounds.height)/Tile.TILE_HEIGHT)
             if (!this.collisionWithTile(tempX, topY) && !this.collisionWithTile(tempX, bottomY)) {
                 this.x += this.xMove;
+            } else if (conditionalFunction) {
+                conditionalFunction()
             }
         }
     }
 
-    moveY() {
+    moveY(conditionalFunction: () => void) {
         if (this.yMove > 0) {//moving down. check bottom left and bottom right corner.
             let tempY = Math.floor((this.y + this.yMove + this.bounds.y + this.bounds.height)/Tile.TILE_HEIGHT)
             let leftX = Math.floor((this.x + this.bounds.x)/Tile.TILE_WIDTH);
             let rightX = Math.floor((this.x + this.bounds.x + this.bounds.width)/Tile.TILE_WIDTH);
             if (!this.collisionWithTile(leftX, tempY) && !this.collisionWithTile(rightX, tempY)) {
                 this.y += this.yMove;
+            } else if (conditionalFunction) {
+                conditionalFunction()
             }
         } 
 
@@ -65,6 +75,8 @@ class Creature extends Entity {
             let rightX = Math.floor((this.x + this.bounds.x + this.bounds.width)/Tile.TILE_WIDTH);
               if (!this.collisionWithTile(leftX, tempY) && !this.collisionWithTile(rightX, tempY)) {
                 this.y += this.yMove;
+            } else if (conditionalFunction) {
+                conditionalFunction()
             }
         }
     }

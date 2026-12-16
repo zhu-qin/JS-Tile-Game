@@ -19,6 +19,8 @@ class Player extends Creature {
     lastFrame: Image = null;
     currentFrame: Image = null;
 
+    attackTimer: number = 20;
+
     constructor(handler, x, y ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
         this.width = 32;
@@ -51,7 +53,7 @@ class Player extends Creature {
             this.directionBasedOnMove = "DL"
             this.currentFrame = this.animateDownLeft.getCurrentFrame();
         } else if (this.xMove > 0 && this.yMove < 0) {
-            this.directionBasedOnMove = "UP"
+            this.directionBasedOnMove = "UR"
             this.currentFrame = this.animateUpRight.getCurrentFrame();
         } else if (this.xMove < 0 && this.yMove < 0) {
             this.directionBasedOnMove = "UL"
@@ -80,8 +82,9 @@ class Player extends Creature {
 
     checkFireBallInput() {
         let isFiring = this.handler.getKeyManager().isFiring;
-
-        if (isFiring) {
+        this.attackTimer += 2;
+        if (isFiring && this.attackTimer >= 20) {
+            this.attackTimer = 0;
             let fireBall = new PlayerFireBall(this.handler, this.x, this.y);
             fireBall.setDirection(this.directionBasedOnMove);
             this.handler.getEntityManager().addProjectile(fireBall);

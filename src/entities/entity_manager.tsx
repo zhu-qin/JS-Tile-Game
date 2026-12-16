@@ -35,6 +35,11 @@ class EntityManager {
         this.entities.splice(indexOfEntity, 1);
     }
 
+    removeProjectile(projectile: Entity) {
+        let indexOfProjectile = this.projectiles.indexOf(projectile);
+        this.projectiles.splice(indexOfProjectile, 1);
+    }
+
     tick() {
         this.entities.forEach((entity) => {
             entity.tick();
