@@ -128,129 +128,32 @@ class CollisionBox {
     }
 
     findPathFromEntityToPlayer(entity) {
-        let firstCubeX = Math.floor(entity.x/(Tile.TILE_WIDTH/6));
-        let firstCubeY = Math.floor(entity.y/(Tile.TILE_HEIGHT/6));
-        let player = this.handler.getEntityManager().getPlayer();
-        let destinationCubeX = Math.floor(player.x/(Tile.TILE_WIDTH/6));
-        let destinationCubeY = Math.floor(player.y/(Tile.TILE_HEIGHT/6));
+    // Use the center (+ 16) for both start and goal
+    let firstCubeX = Math.floor((entity.x + 16) / (Tile.TILE_WIDTH / 6));
+    let firstCubeY = Math.floor((entity.y + 16) / (Tile.TILE_HEIGHT / 6));
+    
+    let player = this.handler.getEntityManager().getPlayer();
+    let destinationCubeX = Math.floor((player.x + 16) / (Tile.TILE_WIDTH / 6));
+    let destinationCubeY = Math.floor((player.y + 16) / (Tile.TILE_HEIGHT / 6));
 
-        let dx = player.x - entity.x;
-        let dy = player.y - entity.y;
+    let start = { x: firstCubeX, y: firstCubeY };
+    let goal = { x: destinationCubeX, y: destinationCubeY };
 
-        let start = {
-            x: firstCubeX,
-            y: firstCubeY
-        }
+    let targetCell = this.getNearestWalkableCell(this.collisionGrid, goal);
+    let startCell = this.getNearestWalkableCell(this.collisionGrid, start);
 
-        let goal = {
-            x: destinationCubeX,
-            y: destinationCubeY
-        }
+    let path = this.aStar2(this.collisionGrid, startCell, targetCell);
 
-        let targetCell = this.getNearestWalkableCell(this.collisionGrid, goal);
+    this.drawPathToCollisionGrid(path);
 
-        let path = this.aStar2(this.collisionGrid, start, targetCell);
+    return this.toPixelWaypoints(path, 8);
+}
 
-        this.drawPathToCollisionGrid(path);
-
-    }
-
-    aStar(grid, start, goal) {
-        const rows = grid.length;
-        const cols = grid[0].length;
-
-        // 1. Track nodes to visit (openSet) and visited node keys (closedSet)
-        const openSet = [];
-        const closedSet = new Set();
-
-        const key = (x, y) => `${x},${y}`;
-        const heuristic = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
-
-        // Add starting node
-        openSet.push({
-            x: start.x,
-            y: start.y,
-            g: 0,
-            h: heuristic(start, goal),
-            f: heuristic(start, goal),
-            parent: null,
-        });
-
-        // 2. Loop while there are still reachable cells to check
-        while (openSet.length > 0) {
-            // Pick the node with the lowest f score
-            openSet.sort((a, b) => a.f - b.f);
-            const current = openSet.shift();
-
-            // 3. Goal reached: walk backward through `parent` pointers to build the path
-            if (current.x === goal.x && current.y === goal.y) {
-            const path = [];
-            let curr = current;
-            while (curr.parent !== null) {
-                path.push({ x: curr.x, y: curr.y });
-                curr = curr.parent;
-            }
-            return path.reverse(); // Return in order from first step to goal
-            }
-
-            closedSet.add(key(current.x, current.y));
-
-            // 4. Check 4-directional neighbors (Up, Down, Left, Right)
-            const neighbors = [
-            { x: current.x, y: current.y - 1 },
-            { x: current.x, y: current.y + 1 },
-            { x: current.x - 1, y: current.y },
-            { x: current.x + 1, y: current.y },
-            ];
-
-            for (const next of neighbors) {
-            // Ignore out-of-bounds, blocked cells, or already-evaluated cells
-            
-            if (grid[next.y][next.x] === 1) {
-                debugger;
-            }
-
-            if (
-                next.x < 0 || next.x >= cols ||
-                next.y < 0 || next.y >= rows ||
-                grid[next.y][next.x] === 2 ||
-                grid[next.y][next.x] === 1 || 
-                closedSet.has(key(next.x, next.y))
-            ) {
-                continue;
-            }
-
-            const gScore = current.g + 1;
-            const existing = openSet.find((n) => n.x === next.x && n.y === next.y);
-
-            if (!existing) {
-                // Discovered a new walkable tile
-                const hScore = heuristic(next, goal);
-                openSet.push({
-                x: next.x,
-                y: next.y,
-                g: gScore,
-                h: hScore,
-                f: gScore + hScore,
-                parent: current,
-                });
-            } else if (gScore < existing.g) {
-                // Found a shorter route to a tile already in openSet
-                existing.g = gScore;
-                existing.f = gScore + existing.h;
-                existing.parent = current;
-            }
-            }
-        }
-
-        return []; // No path exists
-    }
-
-    drawPathToCollisionGrid(path) {
+drawPathToCollisionGrid(path) {
         path.forEach((cell) => {
             this.collisionGrid[cell.x][cell.y] = 3;
         })
-    }
+}
 
 aStar2(grid, start, goal) {
   // 1. Swap cols and rows to match grid[x][y]
@@ -298,8 +201,8 @@ aStar2(grid, start, goal) {
       if (
         next.x < 0 || next.x >= cols ||
         next.y < 0 || next.y >= rows ||
-        // 2. Index as grid[next.x][next.y] instead of grid[next.y][next.x]
-        grid[next.x][next.y] !== 0 ||
+        (grid[next.x][next.y] !== 0 && grid[next.x][next.y] !== 3) ||
+        // grid[next.x][next.y] !== 0 ||
         closedSet.has(key(next.x, next.y))
       ) {
         continue;
@@ -334,7 +237,7 @@ getNearestWalkableCell(grid, targetCell, maxRadius = 6) {
   const rows = grid[0].length;
 
   // Already walkable
-  if (grid[targetCell.x]?.[targetCell.y] === 0) {
+  if (grid[targetCell.x]?.[targetCell.y] === 0 || grid[targetCell.x]?.[targetCell.y] === 3) {
     return targetCell;
   }
 
@@ -364,6 +267,14 @@ getNearestWalkableCell(grid, targetCell, maxRadius = 6) {
 
   return targetCell;
 }
+
+toPixelWaypoints(gridPath, cellSize, entityHalfSize = 16) {
+  return gridPath.map((node) => ({
+    x: node.x * cellSize + cellSize / 2,
+    y: node.y * cellSize + cellSize / 2,
+  }));
+}
+
 
 
     
