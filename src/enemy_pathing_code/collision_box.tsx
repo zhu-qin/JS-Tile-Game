@@ -58,7 +58,7 @@ class CollisionBox {
         for(let i = -2; i < 3; i ++) {
             for (let j = -2; j < 3; j ++) {
                 let bounds = x + i >= 0 && j + y >= 0 &&
-                     x+i < this.collisionGridWidth && j + y < this.collisionGridHeight
+                x+i < this.collisionGridWidth && j + y < this.collisionGridHeight
 
                 if (bounds) {
                     if(this.collisionGrid[x+i][y+j] === 0) {
@@ -88,7 +88,6 @@ class CollisionBox {
         let yStart = Math.floor((entity.y + entity.bounds.y - 16 )/(Tile.TILE_HEIGHT/6));
         let yEnd = Math.ceil((entity.y + entity.bounds.y + entity.bounds.height + 16)/(Tile.TILE_HEIGHT/6));
         
-        // console.log(`${xStart}: ${xEnd} : ${yStart} : ${yEnd}`)
         for(let x = xStart; x<xEnd; x++) {
             for (let y = yStart; y < yEnd; y++) {
 
@@ -102,7 +101,7 @@ class CollisionBox {
 
 
     tick() {
-        this.getPaddingForStaticEntities()
+        this.getPaddingForStaticEntities();
     }
 
     render(context) {
@@ -124,10 +123,19 @@ class CollisionBox {
                     } 
             }
         }
+
+        if (this.debugStart) {
+            context.fillStyle = "orange"; // Where A* starts
+            context.fillRect(this.debugStart.x * 8 - this.handler.getGameCamera().xOffSet, this.debugStart.y * 8 - this.handler.getGameCamera().yOffSet, 8, 8);
+            }
+            if (this.debugTarget) {
+            context.fillStyle = "purple"; // Where A* is trying to go
+            context.fillRect(this.debugTarget.x * 8 - this.handler.getGameCamera().xOffSet, this.debugTarget.y * 8 - this.handler.getGameCamera().yOffSet, 8, 8);
+            }
         
     }
 
-    findPathFromEntityToPlayer(entity) {
+findPathFromEntityToPlayer(entity) {
     // Use the center (+ 16) for both start and goal
     let firstCubeX = Math.floor((entity.x + 16) / (Tile.TILE_WIDTH / 6));
     let firstCubeY = Math.floor((entity.y + 16) / (Tile.TILE_HEIGHT / 6));
@@ -139,8 +147,20 @@ class CollisionBox {
     let start = { x: firstCubeX, y: firstCubeY };
     let goal = { x: destinationCubeX, y: destinationCubeY };
 
-    let targetCell = this.getNearestWalkableCell(this.collisionGrid, goal);
-    let startCell = this.getNearestWalkableCell(this.collisionGrid, start);
+    let targetCell = this.getNearestWalkableCell(this.collisionGrid, goal, 12);
+    let startCell = this.getNearestWalkableCell(this.collisionGrid, start, 12);
+
+
+    // console.log(
+    //     "goal val:", this.collisionGrid[goal.x]?.[goal.y],
+    //     "targetCell val:", this.collisionGrid[targetCell.x]?.[targetCell.y],
+    //     "same?", goal.x === targetCell.x && goal.y === targetCell.y
+    //     );
+
+    this.debugStart = startCell;
+    this.debugTarget = targetCell;
+
+    if (!startCell || !targetCell) return [];
 
     let path = this.aStar2(this.collisionGrid, startCell, targetCell);
 
@@ -156,14 +176,24 @@ drawPathToCollisionGrid(path) {
 }
 
 aStar2(grid, start, goal) {
-  // 1. Swap cols and rows to match grid[x][y]
   const cols = grid.length;
   const rows = grid[0].length;
 
   const openSet = [];
   const closedSet = new Set();
   const key = (x, y) => `${x},${y}`;
-  const heuristic = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+
+  // 1. Octile distance heuristic (accurate for 8-directional movement)
+  const heuristic = (a, b) => {
+    const dx = Math.abs(a.x - b.x);
+    const dy = Math.abs(a.y - b.y);
+    return (dx + dy) + (Math.SQRT2 - 2) * Math.min(dx, dy);
+  };
+
+  const isWalkable = (x, y) =>
+    x >= 0 && x < cols &&
+    y >= 0 && y < rows &&
+    (grid[x][y] === 0 || grid[x][y] === 3);
 
   openSet.push({
     x: start.x,
@@ -173,6 +203,18 @@ aStar2(grid, start, goal) {
     f: heuristic(start, goal),
     parent: null,
   });
+
+  // 2. Include all 8 directions with exact step cost (1 for cardinal, √2 for diagonal)
+  const directions = [
+    { dx: 0, dy: -1, cost: 1 },          // Up
+    { dx: 0, dy: 1, cost: 1 },           // Down
+    { dx: -1, dy: 0, cost: 1 },          // Left
+    { dx: 1, dy: 0, cost: 1 },           // Right
+    { dx: -1, dy: -1, cost: Math.SQRT2 }, // Up-Left
+    { dx: 1, dy: -1, cost: Math.SQRT2 },  // Up-Right
+    { dx: -1, dy: 1, cost: Math.SQRT2 },  // Down-Left
+    { dx: 1, dy: 1, cost: Math.SQRT2 },   // Down-Right
+  ];
 
   while (openSet.length > 0) {
     openSet.sort((a, b) => a.f - b.f);
@@ -190,32 +232,29 @@ aStar2(grid, start, goal) {
 
     closedSet.add(key(current.x, current.y));
 
-    const neighbors = [
-      { x: current.x, y: current.y - 1 },
-      { x: current.x, y: current.y + 1 },
-      { x: current.x - 1, y: current.y },
-      { x: current.x + 1, y: current.y },
-    ];
+    for (const dir of directions) {
+      const nx = current.x + dir.dx;
+      const ny = current.y + dir.dy;
 
-    for (const next of neighbors) {
-      if (
-        next.x < 0 || next.x >= cols ||
-        next.y < 0 || next.y >= rows ||
-        (grid[next.x][next.y] !== 0 && grid[next.x][next.y] !== 3) ||
-        // grid[next.x][next.y] !== 0 ||
-        closedSet.has(key(next.x, next.y))
-      ) {
+      if (!isWalkable(nx, ny) || closedSet.has(key(nx, ny))) {
         continue;
       }
 
-      const gScore = current.g + 1;
-      const existing = openSet.find((n) => n.x === next.x && n.y === next.y);
+      // 3. Prevent diagonal corner-cutting across blocked cardinal cells
+      if (dir.dx !== 0 && dir.dy !== 0) {
+        if (!isWalkable(current.x + dir.dx, current.y) || !isWalkable(current.x, current.y + dir.dy)) {
+          continue;
+        }
+      }
+
+      const gScore = current.g + dir.cost;
+      const existing = openSet.find((n) => n.x === nx && n.y === ny);
 
       if (!existing) {
-        const hScore = heuristic(next, goal);
+        const hScore = heuristic({ x: nx, y: ny }, goal);
         openSet.push({
-          x: next.x,
-          y: next.y,
+          x: nx,
+          y: ny,
           g: gScore,
           h: hScore,
           f: gScore + hScore,
@@ -232,40 +271,71 @@ aStar2(grid, start, goal) {
   return [];
 }
 
-getNearestWalkableCell(grid, targetCell, maxRadius = 6) {
+getNearestWalkableCell(grid: number[][], targetCell: { x: number; y: number }, maxRadius = 60) {
   const cols = grid.length;
   const rows = grid[0].length;
+  const isWalkable = (val: number | undefined) => val === 0 || val === 3;
 
-  // Already walkable
-  if (grid[targetCell.x]?.[targetCell.y] === 0 || grid[targetCell.x]?.[targetCell.y] === 3) {
+  if (isWalkable(grid[targetCell.x]?.[targetCell.y])) {
     return targetCell;
   }
 
-  let bestCell = null;
-  let bestDist = Infinity;
+  const queue = [{ x: targetCell.x, y: targetCell.y, dist: 0 }];
+  const visited = new Set<string>([`${targetCell.x},${targetCell.y}`]);
+  const dirs = [
+    [0, -1], [0, 1], [-1, 0], [1, 0],
+    [-1, -1], [1, -1], [-1, 1], [1, 1],
+  ];
 
-  for (let r = 1; r <= maxRadius; r++) {
-    for (let dx = -r; dx <= r; dx++) {
-      for (let dy = -r; dy <= r; dy++) {
-        if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+  while (queue.length > 0) {
+    const curr = queue.shift()!;
+    const currVal = grid[curr.x]?.[curr.y];
 
-        const nx = targetCell.x + dx;
-        const ny = targetCell.y + dy;
+    if (isWalkable(currVal)) {
+      return { x: curr.x, y: curr.y };
+    }
 
-        // Check bounds and grid[nx][ny]
-        if (nx >= 0 && nx < cols && ny >= 0 && ny < rows && grid[nx][ny] === 0) {
-          const dist = Math.hypot(dx, dy);
-          if (dist < bestDist) {
-            bestDist = dist;
-            bestCell = { x: nx, y: ny };
-          }
-        }
+    if (curr.dist >= maxRadius) continue;
+
+    for (const [dx, dy] of dirs) {
+      const nx = curr.x + dx;
+      const ny = curr.y + dy;
+      const key = `${nx},${ny}`;
+      const nextVal = grid[nx]?.[ny];
+
+      const canStep =
+        nextVal === 0 ||
+        nextVal === 2 ||
+        nextVal === 3 ||
+        (currVal === 1 && nextVal === 1);
+
+      if (nx >= 0 && nx < cols && ny >= 0 && ny < rows && !visited.has(key) && canStep) {
+        visited.add(key);
+        queue.push({ x: nx, y: ny, dist: curr.dist + 1 });
       }
     }
-    if (bestCell) return bestCell;
   }
 
-  return targetCell;
+  let fallbackCell = null;
+let bestDist = Infinity;
+
+for (let dx = -maxRadius; dx <= maxRadius; dx++) {
+  for (let dy = -maxRadius; dy <= maxRadius; dy++) {
+    const nx = targetCell.x + dx;
+    const ny = targetCell.y + dy;
+    if (nx >= 0 && nx < cols && ny >= 0 && ny < rows && isWalkable(grid[nx][ny])) {
+      const dist = Math.hypot(dx, dy);
+      if (dist < bestDist) {
+        bestDist = dist;
+        fallbackCell = { x: nx, y: ny };
+      }
+    }
+  }
+}
+
+return fallbackCell; 
+
+//   return null;
 }
 
 toPixelWaypoints(gridPath, cellSize, entityHalfSize = 16) {

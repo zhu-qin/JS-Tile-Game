@@ -21,6 +21,10 @@ class Handler {
         return this.game.context;
     }
 
+    getCanvas(): HTMLCanvasElement {
+        return this.game.canvas;
+    }
+
     getKeyManager(): KeyManager {
         return this.game.keyManager;
     } 

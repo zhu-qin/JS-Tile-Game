@@ -5,6 +5,7 @@ import { Images } from './graphics/images.tsx';
 import { Assets } from './graphics/assets.tsx';
 import { KeyManager } from './input/key_manager.tsx';
 import { GameCamera } from './graphics/game_camera.tsx';
+import {MouseManager} from './input/mouse_manager.tsx';
 
 
 
@@ -20,7 +21,11 @@ class Game {
     handler: Handler;
     gameState: GameState;
     keyManager: KeyManager;
+    mouseManager: MouseManager;
     gameCamera: GameCamera;
+
+    private lastFrameTime = 0;
+    private readonly fpsInterval = 1000 / 60;
 
     constructor(width: number, height: number) {
         this.width = width;
@@ -47,6 +52,7 @@ class Game {
         this.handler = new Handler(this);
         this.gameCamera = new GameCamera(this.handler, 0, 0);
         this.keyManager = new KeyManager(this.handler);
+        this.mouseManager = new MouseManager(this.handler);
         this.gameState = new GameState(this.handler);
       
         State.setState(this.gameState);
@@ -76,18 +82,28 @@ class Game {
     }
 
     run() {
-        this.intervalId = setInterval(() => {
-        if (this.running) {
-                this.tick()
-                this.render()  
-            } else {
-                clearInterval(this.intervalId)
-            }
-        }, 1000/60);
+        const loop = (timestamp: number) => {
+            if (!this.running) return;
+
+            requestAnimationFrame(loop);
+
+            const elapsed = timestamp - this.lastFrameTime;
+            if (elapsed < this.fpsInterval) return;
+
+            // Keep timing steady without letting frames pile up
+            this.lastFrameTime = timestamp - (elapsed % this.fpsInterval);
+
+            this.tick();
+            this.render();
+        };
+
+        this.lastFrameTime = performance.now();
+        requestAnimationFrame(loop);
     }
 
     tick() {
         this.keyManager.tick();
+        this.mouseManager.tick();
         this.gameState.tick();
     }
 

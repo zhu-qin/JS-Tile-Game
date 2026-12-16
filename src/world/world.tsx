@@ -36,15 +36,14 @@ class World {
     }
 
     createStaticEntities() {
-        this.entityManager.addEntity(new Tree(this.handler, 250, 250))
-        this.entityManager.addEntity(new Tree(this.handler, 300, 250))
-        this.entityManager.addEntity(new Tree(this.handler, 250, 350))
-        this.entityManager.addEntity(new Tree(this.handler, 400, 450))
-
+        this.loadStaticEntities();
         this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
+        this.entityManager.addEntity(new Zombie(this.handler, 700, 500))
+        this.entityManager.addEntity(new Zombie(this.handler, 800, 800))
     }
 
     loadWorld(world) {
+        this.currentWorld = world;
         this.gameWidth = world.gameWidth;
         this.gameHeight = world.gameHeight;
         this.spawnX = world.spawnX;
@@ -64,6 +63,12 @@ class World {
         }
     }
 
+    loadStaticEntities() {
+        this.currentWorld.treeSpawns.forEach((treeSpawn) => {
+            this.handler.getEntityManager().addEntity(new Tree(this.handler, treeSpawn.x, treeSpawn.y));
+        })
+    }
+
     getTile(x, y) {
         return Tile.tiles[this.grid[x][y]]
     }   
@@ -71,7 +76,6 @@ class World {
     tick() {
         this.collisionBox.tick();
         this.entityManager.tick();
-        // this.collisionBox.tick();
     }
 
     render(context) {

@@ -33,9 +33,9 @@ class Tile {
     }
 
     render(context: Context, x: number, y: number) {
-        if (this.isSolid) {
+        // if (this.isSolid) {
            context.drawImage(this.texture, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT); 
-        }
+        // }
      
         
         for (let i = 0; i < 6; i ++) {

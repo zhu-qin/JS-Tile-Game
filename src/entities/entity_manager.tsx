@@ -37,6 +37,7 @@ class EntityManager {
     }
 
     render(context) {
+        this.entities.sort((a, b) => (a.y + a.height) - (b.y + b.height));
         this.entities.forEach((entity) => {
             entity.render(context);
         })
