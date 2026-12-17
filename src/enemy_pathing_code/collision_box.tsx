@@ -150,13 +150,6 @@ findPathFromEntityToPlayer(entity) {
     let targetCell = this.getNearestWalkableCell(this.collisionGrid, goal, 12);
     let startCell = this.getNearestWalkableCell(this.collisionGrid, start, 12);
 
-
-    // console.log(
-    //     "goal val:", this.collisionGrid[goal.x]?.[goal.y],
-    //     "targetCell val:", this.collisionGrid[targetCell.x]?.[targetCell.y],
-    //     "same?", goal.x === targetCell.x && goal.y === targetCell.y
-    //     );
-
     this.debugStart = startCell;
     this.debugTarget = targetCell;
 

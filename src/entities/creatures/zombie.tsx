@@ -134,7 +134,7 @@ class Zombie extends Creature {
 
     render(context) {
         if (this.currentFrame == null) {
-            this.currentFrame = Assets.player;
+            this.currentFrame = Assets.enemy;
         }
 
         let width = 32;

@@ -31,6 +31,7 @@ const Assets = {
     dirt: null,
 
     tree: null,
+    bullet: null,
 
 
     init: function() {
@@ -39,6 +40,8 @@ const Assets = {
 
         Assets.createTiles();
         Assets.tree = Assets.crop(Images.tree, 0, 0, 265, 525);
+
+        Assets.fireball = Assets.crop(Images.explosion, 512, 640, 128, 128);
       
         Tile.init();
     },

@@ -6,6 +6,7 @@ import {Rectangle} from '../rectangle.tsx';
 class Creature extends Entity {
 
     static DEFAULT_SPEED: number = 3;
+    static DEFAULT_HEALTH: number = 10;
     static DEFAULT_CREATURE_WIDTH: number = 32;
     static DEFAULT_CREATURE_HEIGHT: number = 32;
 
@@ -17,6 +18,7 @@ class Creature extends Entity {
     constructor(handler: Handler, x: number, y: number, width: number, height: number) {
         super(handler, x, y, width, height);
         this.speed = Creature.DEFAULT_SPEED;
+        this.health = Creature.DEFAULT_HEALTH;
     }
 
     move(conditionalFunction: () => void) {
@@ -91,6 +93,16 @@ class Creature extends Entity {
 
     render(context) {
 
+    }
+
+    hurt(damage: number) {
+    
+        this.health -= damage;
+       
+        if (this.health <= 0) {
+      
+            this.handler.getEntityManager().removeEntity(this);
+        }
     }
 
 

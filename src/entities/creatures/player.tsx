@@ -21,6 +21,17 @@ class Player extends Creature {
 
     attackTimer: number = 20;
 
+    static projectileOffSet: Record<string, Object> = {
+        "DR": {x: 16, y: 32},
+        "DL": {x: 0, y: 32},
+        "UR": {x: 16, y: 0},
+        "UL": {x: 0, y: 0},
+        "R": {x: 32, y: 16},
+        "L": {x: 0, y: 16},
+        "U": {x: 8, y: 0},
+        "D": {x: 8, y: 48} 
+    }
+
     constructor(handler, x, y ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
         this.width = 32;
@@ -42,7 +53,7 @@ class Player extends Creature {
         this.animateDownRight = new Animation(50, Assets.playerDownRight);
         this.animateDownLeft = new Animation(50, Assets.playerDownLeft);
 
-
+        this.speed = 2;
     }
 
     setCurrentFrame() {
@@ -82,10 +93,16 @@ class Player extends Creature {
 
     checkFireBallInput() {
         let isFiring = this.handler.getKeyManager().isFiring;
-        this.attackTimer += 2;
+        this.attackTimer += 1;
+
+
+
+
         if (isFiring && this.attackTimer >= 20) {
             this.attackTimer = 0;
-            let fireBall = new PlayerFireBall(this.handler, this.x, this.y);
+            let fireBall = new PlayerFireBall(this.handler, 
+                this.x + Player.projectileOffSet[this.directionBasedOnMove].x, 
+                this.y + Player.projectileOffSet[this.directionBasedOnMove].y);
             fireBall.setDirection(this.directionBasedOnMove);
             this.handler.getEntityManager().addProjectile(fireBall);
         }

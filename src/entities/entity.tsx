@@ -48,6 +48,10 @@ class Entity {
     render(context) {
 
     }
+
+    hurt() {
+        
+    }
 }
 
 export {Entity}

@@ -1,10 +1,11 @@
 import {Creature} from '../creatures/creature.tsx';
+import {Assets} from '../../graphics/assets.tsx';
 
 
 class PlayerFireBall extends Creature {
 
-    static width: number = 8;
-    static height: number = 8;
+    static width: number = 16;
+    static height: number = 16;
     static projectileDirection: Record<string, Object> = {
         "DR": {x: 1, y:1},
         "DL": {x: -1, y: 1},
@@ -20,7 +21,7 @@ class PlayerFireBall extends Creature {
 
     constructor(handler: Handler, x: number, y:number, width: number, height: number) {
         super(handler, x, y, PlayerFireBall.width, PlayerFireBall.height)
-        this.speed = 8;
+        this.speed = 6;
     }
 
     setDirection(direction: string) {
@@ -34,17 +35,47 @@ class PlayerFireBall extends Creature {
     }
 
     tick() {
-        this.move(() => {
+        let entities = this.handler.getEntityManager().getEntities();
+        let player = this.handler.getEntityManager().getPlayer();
+
+
+        for(let i = 0; i < entities.length; i ++) {
+            if (entities[i] === player) {
+                continue;
+            }
+            
+            if (this.getCollisionBounds(this.xMove,0).intersects(entities[i].getCollisionBounds(0, 0)) ||
+                this.getCollisionBounds(0,this.yMove).intersects(entities[i].getCollisionBounds(0, 0))) {
+                entities[i].hurt(5);
+                this.handler.getEntityManager().removeProjectile(this);
+            }
+       
+        }
+
+
+        this.moveX(() => {
+            this.handler.getEntityManager().removeProjectile(this);
+        });
+         this.moveY(() => {
             this.handler.getEntityManager().removeProjectile(this);
         });
     }
 
     render(context) {
-        context.fillStyle = "red";
-        context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,
-                        this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
-                        this.bounds.width, 
-                        this.bounds.height)
+
+        context.drawImage(Assets.fireball, this.x - this.handler.getGameCamera().xOffSet,
+                                        this.y  - this.handler.getGameCamera().yOffSet,
+                                        this.width,
+                                        this.height
+                                        );
+
+
+
+        // context.fillStyle = "red";
+        // context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,
+        //                 this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
+        //                 this.bounds.width, 
+        //                 this.bounds.height)
     }
 }
 

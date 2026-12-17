@@ -2,8 +2,8 @@ const imageFiles = [
     'player',
     'tiles',
     'tree',
-    'grass_tiles',
-    'enemy'
+    'enemy',
+    'explosion'
 ]
 
 
