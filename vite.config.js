@@ -3,10 +3,8 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 
 export default defineConfig({
-   define: {
-    'process.env': {},
-    // Or specifically define NODE_ENV if a library checks it:
-    // 'process.env.NODE_ENV': JSON.stringify('production'),
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
   },
   plugins: [react()],
     build: {
