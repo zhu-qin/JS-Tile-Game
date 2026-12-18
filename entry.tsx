@@ -7,7 +7,7 @@ const rootElement = document.getElementById('root')!;
 function App() {
   return (
     <div>
-      <h1>Welcome to survivor game</h1>
+      <div>Welcome to survivor game</div>
       <button onClick={() => entry.game.start()}>Start Game</button>
       <button onClick={() => entry.game.stop()}>Stop Game</button>
     </div>
@@ -24,7 +24,7 @@ createRoot(rootElement).render(
 class Entry {
     game: Game;
     constructor(game: Game) {
-        this.game = new Game(800, 600);
+        this.game = new Game(800, 800);
     }
 }
 

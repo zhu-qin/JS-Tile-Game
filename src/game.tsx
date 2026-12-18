@@ -6,7 +6,7 @@ import { Assets } from './graphics/assets.tsx';
 import { KeyManager } from './input/key_manager.tsx';
 import { GameCamera } from './graphics/game_camera.tsx';
 import {MouseManager} from './input/mouse_manager.tsx';
-
+import { UI } from './ui/ui.tsx';
 
 
 
@@ -23,6 +23,7 @@ class Game {
     keyManager: KeyManager;
     mouseManager: MouseManager;
     gameCamera: GameCamera;
+    ui: UI;
 
     private lastFrameTime = 0;
     private readonly fpsInterval = 1000 / 60;
@@ -54,6 +55,7 @@ class Game {
         this.keyManager = new KeyManager(this.handler);
         this.mouseManager = new MouseManager(this.handler);
         this.gameState = new GameState(this.handler);
+        this.ui = new UI(this.handler);
       
         State.setState(this.gameState);
     }
@@ -104,6 +106,7 @@ class Game {
         this.keyManager.tick();
         this.mouseManager.tick();
         this.gameState.tick();
+        this.ui.tick();
     }
 
     render() {
@@ -112,11 +115,9 @@ class Game {
         this.context.beginPath();
         this.context.rect(0,0, this.width, this.height - Handler.UI_HEIGHT);
         this.context.clip();
-
         this.gameState.render(this.context);
-
         this.context.restore();
-
+        this.ui.render(this.context)
 
     }
 }

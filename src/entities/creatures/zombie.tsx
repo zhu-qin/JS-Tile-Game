@@ -21,7 +21,7 @@ class Zombie extends Creature {
 
     constructor(handler: Handler, x: number, y: number, width: number, height: number ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
-        this.speed = 3;
+        this.speed = 2;
 
         // this.width = 32;
         // this.height = 48;
@@ -43,7 +43,7 @@ class Zombie extends Creature {
         this.animateDownLeft = new Animation(50, Assets.enemyDownLeft);
     }
 
-      setCurrentFrame() {
+    setCurrentFrame() {
         if (this.xMove > 0 && this.yMove > 0) {
             this.currentFrame = this.animateDownRight.getCurrentFrame();
         } else if (this.xMove < 0 && this.yMove > 0) {
@@ -100,8 +100,8 @@ class Zombie extends Creature {
     }
 
     if (distance > 0) {
-        const roundedX = Math.round((dx / distance)*this.speed) / 2;
-        const roundedY = Math.round((dy / distance)*this.speed) / 2;
+        const roundedX = Math.round((dx / distance)*this.speed*2) / 2;
+        const roundedY = Math.round((dy / distance)*this.speed*2) / 2;
 
         this.xMove = roundedX;
         this.yMove = roundedY;

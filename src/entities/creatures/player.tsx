@@ -26,8 +26,8 @@ class Player extends Creature {
         "DL": {x: 0, y: 32},
         "UR": {x: 16, y: 0},
         "UL": {x: 0, y: 0},
-        "R": {x: 32, y: 16},
-        "L": {x: 0, y: 16},
+        "R": {x: 32, y: 20},
+        "L": {x: 0, y: 20},
         "U": {x: 8, y: 0},
         "D": {x: 8, y: 48} 
     }
@@ -53,7 +53,7 @@ class Player extends Creature {
         this.animateDownRight = new Animation(50, Assets.playerDownRight);
         this.animateDownLeft = new Animation(50, Assets.playerDownLeft);
 
-        this.speed = 2;
+        this.speed = 3;
     }
 
     setCurrentFrame() {
@@ -95,10 +95,8 @@ class Player extends Creature {
         let isFiring = this.handler.getKeyManager().isFiring;
         this.attackTimer += 1;
 
-
-
-
         if (isFiring && this.attackTimer >= 20) {
+            // this.topDownArcProjectile = new TopDownArcProjectile(this.x, this.y, 500, 500);
             this.attackTimer = 0;
             let fireBall = new PlayerFireBall(this.handler, 
                 this.x + Player.projectileOffSet[this.directionBasedOnMove].x, 
@@ -110,6 +108,11 @@ class Player extends Creature {
 
 
     tick() {
+        if (this.topDownArcProjectile) {
+            this.topDownArcProjectile.update(1);
+        }
+       
+
         this.checkFireBallInput();
         this.animateDown.tick();
 		this.animateUp.tick();
@@ -159,7 +162,61 @@ class Player extends Creature {
         //                 this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
         //                 this.bounds.width, 
         //                 this.bounds.height);
+        if (this.topDownArcProjectile) {
+            this.topDownArcProjectile.draw(context);
+        }
     }
+
+    
+}
+
+
+class TopDownArcProjectile {
+  constructor(startX, startY, targetX, targetY, duration = 100, maxHeight = 60) {
+    this.startX = startX;
+    this.startY = startY;
+    this.targetX = targetX;
+    this.targetY = targetY;
+    this.duration = duration;
+    this.maxHeight = maxHeight;
+    this.elapsed = 0;
+    this.active = true;
+  }
+
+  update(dt) {
+    this.elapsed += dt;
+    if (this.elapsed >= this.duration) {
+      this.elapsed = this.duration;
+      this.active = false; // Trigger explosion / landing
+    }
+  }
+
+  draw(ctx) {
+    const t = this.elapsed / this.duration;
+
+    // 1. Straight-line ground path
+    const x = this.startX + (this.targetX - this.startX) * t;
+    const y = this.startY + (this.targetY - this.startY) * t;
+
+    // 2. Normalized height (0 at start/end, 1 at peak)
+    const heightRatio = Math.sin(t * Math.PI);
+    const z = heightRatio * this.maxHeight;
+
+    // 3. Draw shadow offset diagonally on the terrain
+    const shadowOffset = z * 0.6;
+    const shadowScale = 1 - heightRatio * 0.35;
+    ctx.fillStyle = `rgba(0, 0, 0, ${0.35 - heightRatio * 0.15})`;
+    ctx.beginPath();
+    ctx.arc(x + shadowOffset, y + shadowOffset, 6 * shadowScale, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Draw projectile scaling larger as it gets closer to the camera
+    const projectileScale = 1 + heightRatio * 1.2; // Grows up to 2.2x size at peak
+    ctx.fillStyle = '#ff5722';
+    ctx.beginPath();
+    ctx.arc(x, y, 6 * projectileScale, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 export {Player}
