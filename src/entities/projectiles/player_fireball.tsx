@@ -4,8 +4,9 @@ import {Assets} from '../../graphics/assets.tsx';
 
 class PlayerFireBall extends Creature {
 
-    static width: number = 16;
-    static height: number = 16;
+    static width: number = 8;
+    static height: number = 8;
+    static fireBallDamage: number = 3;
     static projectileDirection: Record<string, Object> = {
         "DR": {x: 1, y:1},
         "DL": {x: -1, y: 1},
@@ -16,6 +17,8 @@ class PlayerFireBall extends Creature {
         "U": {x: 0, y: -1},
         "D": {x: 0, y: 1} 
     }
+
+
 
     direction: string;
 
@@ -46,7 +49,7 @@ class PlayerFireBall extends Creature {
             
             if (this.getCollisionBounds(this.xMove,0).intersects(entities[i].getCollisionBounds(0, 0)) ||
                 this.getCollisionBounds(0,this.yMove).intersects(entities[i].getCollisionBounds(0, 0))) {
-                entities[i].hurt(5);
+                entities[i].hurt(PlayerFireBall.fireBallDamage);
                 this.handler.getEntityManager().removeProjectile(this);
             }
        
@@ -69,13 +72,15 @@ class PlayerFireBall extends Creature {
                                         this.height
                                         );
 
+        context.beginPath();
+        context.fillStyle = "steelblue";
+        context.roundRect(Math.floor(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet),
+                        Math.floor(this.y + this.bounds.y - this.handler.getGameCamera().yOffSet), 
+                        this.bounds.width, 
+                        this.bounds.height,
+                        15)
 
-
-        // context.fillStyle = "red";
-        // context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,
-        //                 this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
-        //                 this.bounds.width, 
-        //                 this.bounds.height)
+        context.fill();
     }
 }
 

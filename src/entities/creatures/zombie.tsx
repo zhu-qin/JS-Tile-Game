@@ -139,6 +139,13 @@ class Zombie extends Creature {
 
         let width = 32;
         let height = 48;
+
+        context.fillStyle = "#e9a00e";
+        context.fillRect(
+            this.x - this.handler.getGameCamera().xOffSet, 
+            this.y - 12 - this.handler.getGameCamera().yOffSet, 
+            (this.health/10)*32,
+             6);
     
         context.drawImage(this.currentFrame, 
                             this.x - this.handler.getGameCamera().xOffSet, 

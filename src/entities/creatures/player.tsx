@@ -150,6 +150,13 @@ class Player extends Creature {
         if (this.currentFrame == null) {
             this.currentFrame = Assets.player;
         }
+
+        context.fillStyle = "#0f52cffc";
+        context.fillRect(
+            this.x - this.handler.getGameCamera().xOffSet, 
+            this.y - 2 - this.handler.getGameCamera().yOffSet, 
+            (this.health/10)*32,
+             6);
     
         context.drawImage(this.currentFrame, 
                             this.x - this.handler.getGameCamera().xOffSet, 
