@@ -145,10 +145,16 @@ findPathFromEntityToPlayer(entity) {
     let destinationCubeY = Math.floor((player.y + 16) / (Tile.TILE_HEIGHT / 6));
 
     let start = { x: firstCubeX, y: firstCubeY };
-    let goal = { x: destinationCubeX, y: destinationCubeY };
+    let goal = { x: destinationCubeX,
+                 y: destinationCubeY};
 
-    let targetCell = this.getNearestWalkableCell(this.collisionGrid, goal, 12);
-    let startCell = this.getNearestWalkableCell(this.collisionGrid, start, 12);
+    let targetCell = this.getNearestWalkableCell(this.collisionGrid, goal, 6);
+
+
+
+
+
+    let startCell = this.getNearestWalkableCell(this.collisionGrid, start, 6);
 
     this.debugStart = startCell;
     this.debugTarget = targetCell;

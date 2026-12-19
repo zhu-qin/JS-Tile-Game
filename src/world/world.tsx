@@ -37,8 +37,14 @@ class World {
 
     createStaticEntities() {
         this.loadStaticEntities();
-        this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
-        this.entityManager.addEntity(new Zombie(this.handler, 700, 500))
+        let leftZombie = new Zombie(this.handler, 400, 400)
+        // leftZombie.setAttackDirection("left")
+         let rightZombie = new Zombie(this.handler, 700, 500)
+        // rightZombie.setAttackDirection("right")
+
+
+        this.entityManager.addEntity(leftZombie)
+        this.entityManager.addEntity(rightZombie)
         this.entityManager.addEntity(new Zombie(this.handler, 800, 800))
     }
 

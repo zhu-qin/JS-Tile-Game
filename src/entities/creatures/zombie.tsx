@@ -19,9 +19,13 @@ class Zombie extends Creature {
     lastFrame: Image = null;
     currentFrame: Image = null;
 
+    attackTimer: number = 20;
+
+  
+
     constructor(handler: Handler, x: number, y: number, width: number, height: number ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
-        this.speed = 2;
+        this.speed = 1.5;
 
         // this.width = 32;
         // this.height = 48;
@@ -69,44 +73,58 @@ class Zombie extends Creature {
         }
     }
 
- setXMoveAndYMove() {
-    this.xMove = 0;
-    this.yMove = 0;
+    setXMoveAndYMove() {
+        this.xMove = 0;
+        this.yMove = 0;
 
-    if (!this.pathToPlayer || this.pathToPlayer.length === 0) {
-        return;
-    }
-
-    const halfWidth = this.width / 2;   // 16 for a 32x32 sprite
-    const halfHeight = this.height / 2; // 16 for a 32x32 sprite
-
-    let firstWayPoint = this.pathToPlayer[0];
-    let dx = firstWayPoint.x - (this.x + halfWidth);
-    let dy = firstWayPoint.y - (this.y + halfHeight);
-    let distance = Math.hypot(dx, dy);
-
-    // Pop reached waypoints so the enemy advances through the path
-    if (distance <= this.speed) {
-        this.pathToPlayer.shift();
-
-        if (this.pathToPlayer.length === 0) {
+        if (!this.pathToPlayer || this.pathToPlayer.length === 0) {
             return;
         }
 
-        firstWayPoint = this.pathToPlayer[0];
-        dx = firstWayPoint.x - (this.x + halfWidth);
-        dy = firstWayPoint.y - (this.y + halfHeight);
-        distance = Math.hypot(dx, dy);
+        const halfWidth = this.width / 2;   // 16 for a 32x32 sprite
+        const halfHeight = this.height / 2; // 16 for a 32x32 sprite
+
+        let firstWayPoint = this.pathToPlayer[0];
+        let dx = firstWayPoint.x - (this.x + halfWidth);
+        let dy = firstWayPoint.y - (this.y + halfHeight);
+        let distance = Math.hypot(dx, dy);
+
+        // Pop reached waypoints so the enemy advances through the path
+        if (distance <= this.speed) {
+            this.pathToPlayer.shift();
+
+            if (this.pathToPlayer.length === 0) {
+                return;
+            }
+
+            firstWayPoint = this.pathToPlayer[0];
+            dx = firstWayPoint.x - (this.x + halfWidth);
+            dy = firstWayPoint.y - (this.y + halfHeight);
+            distance = Math.hypot(dx, dy);
+        }
+
+        if (distance > 0) {
+            const roundedX = Math.round((dx / distance)*this.speed*2) / 2;
+            const roundedY = Math.round((dy / distance)*this.speed*2) / 2;
+
+            this.xMove = roundedX;
+            this.yMove = roundedY;
+        }
     }
 
-    if (distance > 0) {
-        const roundedX = Math.round((dx / distance)*this.speed*2) / 2;
-        const roundedY = Math.round((dy / distance)*this.speed*2) / 2;
-
-        this.xMove = roundedX;
-        this.yMove = roundedY;
+    checkAttacks() {
+       this.attackTimer += 1;
+       let player = this.handler.getEntityManager().getPlayer()
+       if (this.getCollisionBounds(this.xMove,0).intersects(player.getCollisionBounds(0,0)) ||
+            this.getCollisionBounds(0,this.yMove).intersects(player.getCollisionBounds(0,0))
+            ) {
+                if (this.attackTimer >= 20) {
+                    player.hurt(1);
+                    this.attackTimer = 0
+                }
+          
+       }
     }
-}
 
 
 
@@ -123,13 +141,10 @@ class Zombie extends Creature {
 
         this.setCurrentFrame();
 
-
-
-
-
         this.pathToPlayer = this.handler.getCollisionBox().findPathFromEntityToPlayer(this);
         this.setXMoveAndYMove()
         this.move();
+        this.checkAttacks();
     }
 
     render(context) {
@@ -140,11 +155,18 @@ class Zombie extends Creature {
         let width = 32;
         let height = 48;
 
-        context.fillStyle = "#e9a00e";
+        context.fillStyle = "#e9120e";
         context.fillRect(
             this.x - this.handler.getGameCamera().xOffSet, 
             this.y - 12 - this.handler.getGameCamera().yOffSet, 
             (this.health/10)*32,
+             6);
+
+        context.strokeStyle = "#e9120e";
+        context.lineWidth = 1;
+        context.strokeRect(this.x - this.handler.getGameCamera().xOffSet, 
+            this.y - 12 - this.handler.getGameCamera().yOffSet, 
+            32,
              6);
     
         context.drawImage(this.currentFrame, 

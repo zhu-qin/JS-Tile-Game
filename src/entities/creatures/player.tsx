@@ -56,6 +56,10 @@ class Player extends Creature {
         this.speed = 3;
     }
 
+    hurt(damage: number) {
+        this.health -= damage;
+    }
+
     setCurrentFrame() {
         if (this.xMove > 0 && this.yMove > 0) {
             this.directionBasedOnMove = "DR"
@@ -157,6 +161,13 @@ class Player extends Creature {
             this.y - 2 - this.handler.getGameCamera().yOffSet, 
             (this.health/10)*32,
              6);
+
+        context.strokeStyle = "#0f52cffc";
+        context.lineWidth = 1;
+        context.strokeRect(this.x - this.handler.getGameCamera().xOffSet, 
+            this.y - 2 - this.handler.getGameCamera().yOffSet, 
+            32,
+             6);
     
         context.drawImage(this.currentFrame, 
                             this.x - this.handler.getGameCamera().xOffSet, 
@@ -169,9 +180,9 @@ class Player extends Creature {
         //                 this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
         //                 this.bounds.width, 
         //                 this.bounds.height);
-        if (this.topDownArcProjectile) {
-            this.topDownArcProjectile.draw(context);
-        }
+        // if (this.topDownArcProjectile) {
+        //     this.topDownArcProjectile.draw(context);
+        // }
     }
 
     
