@@ -20,6 +20,7 @@ class Zombie extends Creature {
     currentFrame: Image = null;
 
     attackTimer: number = 20;
+    repathTimer: number = 25;
 
   
 
@@ -126,6 +127,11 @@ class Zombie extends Creature {
        }
     }
 
+     findPathTowardsTargetOrRetreat() {
+        let player = this.handler.getEntityManager().getPlayer();
+        this.pathToPlayer = this.handler.getCollisionBox().findPathFromEntityToGoal(player, this);
+    }
+
 
 
     tick() {
@@ -141,7 +147,14 @@ class Zombie extends Creature {
 
         this.setCurrentFrame();
 
-        this.pathToPlayer = this.handler.getCollisionBox().findPathFromEntityToPlayer(this);
+        if (this.repathTimer >= 25) {
+            this.findPathTowardsTargetOrRetreat();
+            this.repathTimer = 0
+        } else {
+            this.repathTimer += 1;
+        }
+        
+
         this.setXMoveAndYMove()
         this.move();
         this.checkAttacks();

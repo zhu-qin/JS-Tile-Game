@@ -135,12 +135,12 @@ class CollisionBox {
         
     }
 
-findPathFromEntityToPlayer(entity) {
+findPathFromEntityToGoal(target, entity) {
+    let player = target;
     // Use the center (+ 16) for both start and goal
     let firstCubeX = Math.floor((entity.x + 16) / (Tile.TILE_WIDTH / 6));
     let firstCubeY = Math.floor((entity.y + 16) / (Tile.TILE_HEIGHT / 6));
     
-    let player = this.handler.getEntityManager().getPlayer();
     let destinationCubeX = Math.floor((player.x + 16) / (Tile.TILE_WIDTH / 6));
     let destinationCubeY = Math.floor((player.y + 16) / (Tile.TILE_HEIGHT / 6));
 
@@ -149,10 +149,6 @@ findPathFromEntityToPlayer(entity) {
                  y: destinationCubeY};
 
     let targetCell = this.getNearestWalkableCell(this.collisionGrid, goal, 6);
-
-
-
-
 
     let startCell = this.getNearestWalkableCell(this.collisionGrid, start, 6);
 

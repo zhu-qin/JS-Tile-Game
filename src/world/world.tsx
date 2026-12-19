@@ -3,6 +3,7 @@ import {Tile} from '../tiles/tile.tsx';
 import {EntityManager} from "../entities/entity_manager.tsx";
 import {Tree} from "../entities/static_entities/tree.tsx";
 import {Zombie} from "../entities/creatures/zombie.tsx";
+import {ZombieBomber} from "../entities/creatures/zombie_bomber.tsx";
 
 import { CollisionBox } from '../enemy_pathing_code/collision_box.tsx';
 
@@ -37,15 +38,16 @@ class World {
 
     createStaticEntities() {
         this.loadStaticEntities();
-        let leftZombie = new Zombie(this.handler, 400, 400)
-        // leftZombie.setAttackDirection("left")
-         let rightZombie = new Zombie(this.handler, 700, 500)
-        // rightZombie.setAttackDirection("right")
-
-
-        this.entityManager.addEntity(leftZombie)
-        this.entityManager.addEntity(rightZombie)
+        
+        this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
+        this.entityManager.addEntity(new Zombie(this.handler, 700, 500))
         this.entityManager.addEntity(new Zombie(this.handler, 800, 800))
+
+        this.entityManager.addEntity(new ZombieBomber(this.handler, 450, 450))
+        this.entityManager.addEntity(new ZombieBomber(this.handler, 750, 550))
+        this.entityManager.addEntity(new ZombieBomber(this.handler, 850, 850))
+
+
     }
 
     loadWorld(world) {
