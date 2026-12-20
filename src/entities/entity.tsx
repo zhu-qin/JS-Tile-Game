@@ -12,6 +12,7 @@ class Entity {
     bounds: Rectangle;
     health: number;
     active: boolean = true;
+    isSolid: boolean = true;
 
     constructor(handler: Handler, x: number, y: number, width: number, height: number) {
         this.handler = handler;
@@ -33,6 +34,10 @@ class Entity {
                 continue;
             }
 
+            if(entities[i].isSolid === false) {
+                continue;
+            }
+
             if (this.getCollisionBounds(xPositionChange, yPositionChange).intersects(entities[i].getCollisionBounds(0, 0))) {
                 return true;
             }
@@ -50,7 +55,7 @@ class Entity {
     }
 
     hurt() {
-        
+
     }
 }
 

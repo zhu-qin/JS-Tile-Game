@@ -1,7 +1,7 @@
 import {Creature} from './creature.tsx';
 import { Assets } from '../../graphics/assets.tsx';
 import { Animation } from '../../graphics/animation.tsx';
-
+import {EnemyFire} from '../projectiles/enemy_fire.tsx';
 
 class ZombieBomber extends Creature { 
 
@@ -19,7 +19,7 @@ class ZombieBomber extends Creature {
     lastFrame: Image = null;
     currentFrame: Image = null;
 
-    attackTimer: number = 20;
+    attackTimer: number = 40;
     repathTimer: number = 25;
 
   
@@ -116,24 +116,27 @@ class ZombieBomber extends Creature {
 
 
     checkAttacks() {
+        let player = this.handler.getEntityManager().getPlayer();
+
+        let dxToplayer = player.x - this.x;
+        let dyToplayer = player.y - this.y
+        let distanceToPlayer = Math.hypot(dxToplayer, dyToplayer);
+
        this.attackTimer += 1;
-       let player = this.handler.getEntityManager().getPlayer()
-       if (this.getCollisionBounds(this.xMove,0).intersects(player.getCollisionBounds(0,0)) ||
-            this.getCollisionBounds(0,this.yMove).intersects(player.getCollisionBounds(0,0))
-            ) {
-                if (this.attackTimer >= 20) {
-                    player.hurt(1);
-                    this.attackTimer = 0
-                }
+            if (this.attackTimer >= 100 && distanceToPlayer < 350) {
+                let topDownArcProjectile = new TopDownArcProjectile(this.handler, this, player);
+                this.handler.getEntityManager().addEnemyProjectile(topDownArcProjectile);
+                this.attackTimer = 0
+            }
           
-       }
+       
     }
 
     findPathTowardsTargetOrRetreat() {
         let player = this.handler.getEntityManager().getPlayer();
 
-        let dxToplayer = this.handler.getEntityManager().getPlayer().x - this.x;
-        let dyToplayer = this.handler.getEntityManager().getPlayer().y - this.y
+        let dxToplayer = player.x - this.x;
+        let dyToplayer = player.y - this.y
         let distanceToPlayer = Math.hypot(dxToplayer, dyToplayer);
         
             if (distanceToPlayer < 300) {
@@ -149,6 +152,7 @@ class ZombieBomber extends Creature {
 
 
     tick() {
+  
         this.animateDown.tick();
 		this.animateUp.tick();
 		this.animateLeft.tick();
@@ -209,46 +213,48 @@ class ZombieBomber extends Creature {
         //                 this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
         //                 this.bounds.width, 
         //                 this.bounds.height)
+
     }
 
 
 
     findRetreatTarget(tileSize = 8): { x: number; y: number } | null {
-    const player = this.handler.getEntityManager().getPlayer();
-    const enemyCenterX = this.x + this.width / 2;
-    const enemyCenterY = this.y + this.height / 2;
-    const playerCenterX = player.x + player.width / 2;
-    const playerCenterY = player.y + player.height / 2;
+        const player = this.handler.getEntityManager().getPlayer();
+        const enemyCenterX = this.x + this.width / 2;
+        const enemyCenterY = this.y + this.height / 2;
+        const playerCenterX = player.x + player.width / 2;
+        const playerCenterY = player.y + player.height / 2;
 
-    const awayAngle = Math.atan2(enemyCenterY - playerCenterY, enemyCenterX - playerCenterX);
+        const awayAngle = Math.atan2(enemyCenterY - playerCenterY, enemyCenterX - playerCenterX);
 
-    // Check 360px away first, then 260px and 180px if in a tight room
-    const distances = Array.of(360, 260, 180);
-    const angleOffsets = Array.of(0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.1, -2.1);
+        // Check 360px away first, then 260px and 180px if in a tight room
+        const distances = Array.of(360, 260, 180);
+        
+        const angleOffsets = Array.of(0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.1, -2.1);
 
-    for (const dist of distances) {
-        for (const offset of angleOffsets) {
-            const angle = awayAngle + offset;
-            const rawX = playerCenterX + Math.cos(angle) * dist;
-            const rawY = playerCenterY + Math.sin(angle) * dist;
+        for (const dist of distances) {
+            for (const offset of angleOffsets) {
+                const angle = awayAngle + offset;
+                const rawX = playerCenterX + Math.cos(angle) * dist;
+                const rawY = playerCenterY + Math.sin(angle) * dist;
 
-            // Snap to the 32x32 grid tile
-            const gx = Math.floor(rawX / tileSize);
-            const gy = Math.floor(rawY / tileSize);
+                // Snap to the 32x32 grid tile
+                const gx = Math.floor(rawX / tileSize);
+                const gy = Math.floor(rawY / tileSize);
 
-            if (gx >= 0 && gy >= 0) {
-                const centerX = gx * tileSize + tileSize / 2;
-                const centerY = gy * tileSize + tileSize / 2;
+                if (gx >= 0 && gy >= 0) {
+                    const centerX = gx * tileSize + tileSize / 2;
+                    const centerY = gy * tileSize + tileSize / 2;
 
-                if (this.isSpotFree(centerX, centerY, tileSize)) {
-                    return { x: centerX, y: centerY };
+                    if (this.isSpotFree(centerX, centerY, tileSize)) {
+                        return { x: centerX, y: centerY };
+                    }
                 }
             }
         }
-    }
 
-    return null;
-}
+        return null;
+    }
 
     isSpotFree(centerX: number, centerY: number): boolean {
         let collisionGrid = this.handler.getCollisionBox().collisionGrid;
@@ -272,3 +278,64 @@ class ZombieBomber extends Creature {
 }
 
 export { ZombieBomber }
+
+
+
+class TopDownArcProjectile {
+  constructor(handler: Handler, entity, player, duration = 100, maxHeight = 60) {
+    this.entity = entity;
+    this.player = player;
+    this.startX = entity.x+ entity.width/2;
+    this.startY = entity.y + entity.height/2;
+    this.targetX = player.x + player.width/2;
+    this.targetY = player.y + player.height/2;
+    this.duration = duration;
+    this.maxHeight = maxHeight;
+    this.handler = handler;
+    this.elapsed = 0;
+    this.active = true;
+  }
+
+  tick() {
+    if (!this.active) {
+        return
+    }
+    this.elapsed += 1;
+    if (this.elapsed >= this.duration) {
+      this.elapsed = this.duration;
+      this.active = false;
+      this.handler.getEntityManager().removeEnemyProjectile(this);
+      this.handler.getEntityManager().addEntity(new EnemyFire(this.handler, this.targetX - this.entity.width/2, this.targetY - 8));
+     
+    }
+  }
+
+  render(context) {
+    const t = this.elapsed / this.duration;
+
+    // 1. Straight-line ground path
+    const x = this.startX + (this.targetX - this.startX) * t - this.handler.getGameCamera().xOffSet;
+    const y = this.startY + (this.targetY - this.startY) * t - this.handler.getGameCamera().yOffSet;
+
+    // 2. Normalized height (0 at start/end, 1 at peak)
+    const heightRatio = Math.sin(t * Math.PI);
+    const z = heightRatio * this.maxHeight;
+
+    // 3. Draw shadow offset diagonally on the terrain
+    const shadowOffset = z * 0.6;
+    const shadowScale = 1 - heightRatio * 0.35;
+    context.fillStyle = `rgba(0, 0, 0, ${0.35 - heightRatio * 0.15})`;
+    context.beginPath();
+    context.arc(x + shadowOffset, y + shadowOffset, 6 * shadowScale, 0, Math.PI * 2);
+    context.fill();
+
+    // 4. Draw projectile scaling larger as it gets closer to the camera
+    const projectileScale = 1 + heightRatio * 1.2; // Grows up to 2.2x size at peak
+    context.fillStyle = '#ff5722';
+    context.beginPath();
+    context.arc(x, y, 6 * projectileScale, 0, Math.PI * 2);
+    context.fill();
+  }
+}
+
+export {TopDownArcProjectile}

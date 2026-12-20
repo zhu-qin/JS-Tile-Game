@@ -24,7 +24,8 @@ class Animation {
 
     getCurrentFrame(): Image {
         this.lastFrame = this.animationFrames[this.index];
-        return this.animationFrames[this.index];
+        this.currentFrame = this.animationFrames[this.index];
+        return this.currentFrame;
     }
 
     getLastFrame(): Image {

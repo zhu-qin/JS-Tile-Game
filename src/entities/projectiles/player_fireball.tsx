@@ -18,8 +18,6 @@ class PlayerFireBall extends Creature {
         "D": {x: 0, y: 1} 
     }
 
-
-
     direction: string;
 
     constructor(handler: Handler, x: number, y:number, width: number, height: number) {
@@ -44,6 +42,10 @@ class PlayerFireBall extends Creature {
 
         for(let i = 0; i < entities.length; i ++) {
             if (entities[i] === player) {
+                continue;
+            }
+
+            if(entities[i].isSolid === false) {
                 continue;
             }
             
@@ -73,8 +75,7 @@ class PlayerFireBall extends Creature {
         //                                 );
 
         context.beginPath();
-        
-         context.fillStyle = "#2c10c8fc";
+        context.fillStyle = "#2c10c8fc";
         context.roundRect(Math.floor(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet),
                         Math.floor(this.y + this.bounds.y - this.handler.getGameCamera().yOffSet), 
                         this.bounds.width, 

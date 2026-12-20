@@ -26,7 +26,7 @@ class Zombie extends Creature {
 
     constructor(handler: Handler, x: number, y: number, width: number, height: number ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
-        this.speed = 1.5;
+        this.speed = 2;
 
         // this.width = 32;
         // this.height = 48;

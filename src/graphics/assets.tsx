@@ -32,11 +32,12 @@ const Assets = {
 
     tree: null,
     bullet: null,
-
+    enemyFire: [],
 
     init: function() {
         this.createAnimationsForPlayer();
         this.createAnimationsForEnemy();
+        this.createFireAnimation();
 
         Assets.createTiles();
         Assets.tree = Assets.crop(Images.tree, 0, 0, 265, 525);
@@ -74,6 +75,15 @@ const Assets = {
         }
          Assets.enemy = Assets.crop(Images.enemy,0, 0, 165, 240);
 
+    },
+
+    createFireAnimation() {
+        
+        for (let y = 6; y < 7 ; y ++) {
+            for (let x = 0; x < 5; x ++) {
+                Assets.enemyFire.push(Assets.crop(Images.explosion, x*128, y*128, 128 , 128));
+            }
+        }
     },
 
 
