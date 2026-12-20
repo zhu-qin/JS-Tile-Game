@@ -31,19 +31,20 @@ const Assets = {
     dirt: null,
 
     tree: null,
-    bullet: null,
     enemyFire: [],
+    spinningRock: [],
+    deathAnimation: [],
 
     init: function() {
         this.createAnimationsForPlayer();
         this.createAnimationsForEnemy();
         this.createFireAnimation();
+        this.createSpinningRockAnimation();
+        this.createDeathAnimation();
 
         Assets.createTiles();
         Assets.tree = Assets.crop(Images.tree, 0, 0, 265, 525);
-
-        Assets.fireball = Assets.crop(Images.explosion, 512, 640, 128, 128);
-      
+  
         Tile.init();
     },
 
@@ -86,6 +87,22 @@ const Assets = {
         }
     },
 
+    createSpinningRockAnimation() {
+        for (let y = 0; y < 8; y ++) {
+            for (let x = 0 ; x < 8; x ++) {
+                Assets.spinningRock.push(Assets.crop(Images.spinning_rock, x*256, y*256, 256, 256))
+            }
+        }
+    },
+
+    createDeathAnimation() {
+        for (let y = 1; y < 4; y++) {
+            for (let x = 0; x < 4; x++) {
+                Assets.deathAnimation.push(Assets.crop(Images.death_animation, x*512, y*512, 512, 512));
+            }
+        }
+    },
+
 
 
     crop: function(image: Image, x: number, y: number, width: number, height: number): Image {
@@ -103,9 +120,11 @@ const Assets = {
 
     createTiles: function() {
         // Assets.grass = Assets.crop(Images.grass_tiles, 142, 142, 75, 75);
-		
-        Assets.grass = Assets.crop(Images.tiles, 16, 80, 16, 16);
+        Assets.grass = Assets.crop(Images.green_grass, 8, 8, 48, 48);
+
         Assets.rock = Assets.crop(Images.tiles, 176, 128, 16, 16);
+
+        // Assets.rock = Assets.crop(Images.stones, 15, 521, 107, 90);
         Assets.dirt = Assets.crop(Images.tiles, 16, 96, 16, 16);
    
     }

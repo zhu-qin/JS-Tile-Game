@@ -33,28 +33,8 @@ class Tile {
     }
 
     render(context: Context, x: number, y: number) {
-        // if (this.isSolid) {
+
            context.drawImage(this.texture, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT); 
-        // }
-     
-        
-        for (let i = 0; i < 6; i ++) {
-            for (let j = 0; j < 6; j ++) {
-                //  context.strokeStyle = 'red'; 
-                //  context.lineWidth = 1;
-                // context.strokeRect(x + i*8, y + j*8, Tile.TILE_WIDTH/6, Tile.TILE_HEIGHT/6);
-            }
-        }
-
-
-        // if (this.isSolid) {
-        //     for (let i = -2; i < 8; i ++) {
-        //         for (let j = -2; j < 8; j ++) {
-        //             context.strokeStyle = 'blue'; 
-        //             context.strokeRect(x + i*8, y + j*8, Tile.TILE_WIDTH/6, Tile.TILE_HEIGHT/6);
-        //         }
-        //     }
-        // }
     }
 
 }

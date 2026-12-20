@@ -2,6 +2,7 @@ import {Creature} from './creature.tsx';
 import { Assets } from '../../graphics/assets.tsx';
 import { Animation } from '../../graphics/animation.tsx';
 import {EnemyFire} from '../projectiles/enemy_fire.tsx';
+import {DeathAnimation} from '../static_entities/death_animation.tsx';
 
 class ZombieBomber extends Creature { 
 
@@ -26,7 +27,7 @@ class ZombieBomber extends Creature {
 
     constructor(handler: Handler, x: number, y: number, width: number, height: number ) {
         super(handler, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
-        this.speed = 1.5;
+        this.speed = 2;
 
         // this.width = 32;
         // this.height = 48;
@@ -275,6 +276,11 @@ class ZombieBomber extends Creature {
         return false;
     }
 
+    die() {
+        let deathAnimation = new DeathAnimation(this.handler, this.x, this.y);
+        this.handler.getEntityManager().addEntity(deathAnimation);
+    }
+
 }
 
 export { ZombieBomber }
@@ -294,9 +300,14 @@ class TopDownArcProjectile {
     this.handler = handler;
     this.elapsed = 0;
     this.active = true;
+    this.spinningRockAnimation = new Animation(50, Assets.spinningRock);
+    this.currentFrame = this.spinningRockAnimation.getCurrentFrame();
   }
 
   tick() {
+    this.spinningRockAnimation.tick()
+
+
     if (!this.active) {
         return
     }
@@ -330,11 +341,31 @@ class TopDownArcProjectile {
     context.fill();
 
     // 4. Draw projectile scaling larger as it gets closer to the camera
-    const projectileScale = 1 + heightRatio * 1.2; // Grows up to 2.2x size at peak
-    context.fillStyle = '#ff5722';
-    context.beginPath();
-    context.arc(x, y, 6 * projectileScale, 0, Math.PI * 2);
-    context.fill();
+    const projectileScale = 1 + heightRatio * 1.3; // Grows up to 2.2x size at peak
+    // context.fillStyle = '#ff5722';
+    // context.beginPath();
+    // context.arc(x, y, 6 * projectileScale, 0, Math.PI * 2);
+    // context.fill();
+
+    // const projectileScale = 1 + heightRatio * 1.2; // Grows up to 2.2x size at peak
+    const baseWidth = 16;  // Replace with your sprite's base width
+    const baseHeight = 16; // Replace with your sprite's base height
+
+    const drawWidth = baseWidth * projectileScale;
+    const drawHeight = baseHeight * projectileScale;
+
+    this.currentFrame = this.spinningRockAnimation.getCurrentFrame();
+    context.drawImage(
+      this.currentFrame,
+      x - drawWidth / 2,
+      y - drawHeight / 2,
+      drawWidth,
+      drawHeight
+    );
+  
+  
+
+
   }
 }
 

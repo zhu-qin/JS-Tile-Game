@@ -3,7 +3,11 @@ const imageFiles = [
     'tiles',
     'tree',
     'enemy',
-    'explosion'
+    'explosion',
+    'spinning_rock',
+    'death_animation',
+    'green_grass',
+    'stones'
 ]
 
 

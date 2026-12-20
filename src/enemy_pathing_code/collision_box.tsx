@@ -131,7 +131,7 @@ class CollisionBox {
             if (this.debugTarget) {
             context.fillStyle = "purple"; // Where A* is trying to go
             context.fillRect(this.debugTarget.x * 8 - this.handler.getGameCamera().xOffSet, this.debugTarget.y * 8 - this.handler.getGameCamera().yOffSet, 8, 8);
-            }
+        }
         
     }
 

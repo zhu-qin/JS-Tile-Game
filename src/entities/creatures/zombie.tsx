@@ -1,6 +1,7 @@
 import {Creature} from './creature.tsx';
 import { Assets } from '../../graphics/assets.tsx';
 import { Animation } from '../../graphics/animation.tsx';
+import {DeathAnimation} from '../static_entities/death_animation.tsx';
 
 
 class Zombie extends Creature { 
@@ -132,7 +133,10 @@ class Zombie extends Creature {
         this.pathToPlayer = this.handler.getCollisionBox().findPathFromEntityToGoal(player, this);
     }
 
-
+    die() {
+        let deathAnimation = new DeathAnimation(this.handler, this.x, this.y);
+        this.handler.getEntityManager().addEntity(deathAnimation);
+    }
 
     tick() {
         this.animateDown.tick();

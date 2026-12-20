@@ -28,8 +28,8 @@ class Player extends Creature {
         "UL": {x: 0, y: 0},
         "R": {x: 32, y: 20},
         "L": {x: 0, y: 20},
-        "U": {x: 8, y: 0},
-        "D": {x: 8, y: 48} 
+        "U": {x: 12, y: 0},
+        "D": {x: 12, y: 48} 
     }
 
     constructor(handler, x, y ) {
@@ -54,6 +54,7 @@ class Player extends Creature {
         this.animateDownLeft = new Animation(50, Assets.playerDownLeft);
 
         this.speed = 3;
+        this.health = 20;
     }
 
     hurt(damage: number) {
@@ -153,7 +154,7 @@ class Player extends Creature {
         context.fillRect(
             this.x - this.handler.getGameCamera().xOffSet, 
             this.y - 2 - this.handler.getGameCamera().yOffSet, 
-            (this.health/10)*32,
+            (this.health/20)*32,
              6);
 
         context.strokeStyle = "#0f52cffc";

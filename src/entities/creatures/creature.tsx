@@ -100,9 +100,13 @@ class Creature extends Entity {
         this.health -= damage;
        
         if (this.health <= 0) {
-      
-            this.handler.getEntityManager().removeEntity(this);
+            this.active = false;
+            this.die()
         }
+    }
+
+    die() {
+        
     }
 
 

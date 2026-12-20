@@ -97,7 +97,7 @@ class World {
             }
         }
 
-        this.collisionBox.render(context);
+        // this.collisionBox.render(context);
         this.entityManager.render(context);
     }
 }
