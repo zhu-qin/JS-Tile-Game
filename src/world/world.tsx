@@ -6,6 +6,7 @@ import {Zombie} from "../entities/creatures/zombie.tsx";
 import {ZombieBomber} from "../entities/creatures/zombie_bomber.tsx";
 
 import { CollisionBox } from '../enemy_pathing_code/collision_box.tsx';
+import {Player} from "../entities/creatures/player.tsx";
 
 
 class World {
@@ -27,10 +28,13 @@ class World {
         this.loadWorld(WorldOne);
         this.entityManager = new EntityManager(handler);
         this.collisionBox = new CollisionBox(handler);
+        this.createStaticEntities();
+        this.addPlayer();
     }
 
-    addPlayer(player: Player) {
-        this.player = player;
+    
+    addPlayer() {
+        this.player = new Player(this.handler, 200, 200);
         this.player.x = this.spawnX;
         this.player.y = this.spawnY;
         this.entityManager.addPlayer(this.player);

@@ -33,7 +33,7 @@ class Tile {
     }
 
     render(context: Context, x: number, y: number) {
-
+     
            context.drawImage(this.texture, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT); 
     }
 

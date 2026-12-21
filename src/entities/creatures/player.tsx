@@ -2,6 +2,7 @@ import {Creature} from './creature.tsx';
 import { Assets } from '../../graphics/assets.tsx';
 import { Animation } from '../../graphics/animation.tsx';
 import { PlayerFireBall } from '../projectiles/player_fireball.tsx';
+import {DeathAnimation} from '../static_entities/death_animation.tsx';
  
 class Player extends Creature {
     animateUp: Animation = null;
@@ -55,10 +56,6 @@ class Player extends Creature {
 
         this.speed = 3;
         this.health = 20;
-    }
-
-    hurt(damage: number) {
-        this.health -= damage;
     }
 
     setCurrentFrame() {
@@ -168,18 +165,17 @@ class Player extends Creature {
                             this.x - this.handler.getGameCamera().xOffSet, 
                             this.y - this.handler.getGameCamera().yOffSet, 
                             this.width, 
-                            this.height); 
-
-        // context.fillStyle = "red";
-        // context.fillRect(this.x + this.bounds.x - this.handler.getGameCamera().xOffSet,
-        //                 this.y + this.bounds.y - this.handler.getGameCamera().yOffSet, 
-        //                 this.bounds.width, 
-        //                 this.bounds.height);
-        // if (this.topDownArcProjectile) {
-        //     this.topDownArcProjectile.draw(context);
-        // }
+                            this.height);
     }
 
+    die() {
+        let lastFunction = () => {
+            let game = this.handler.getGame();
+            game.stop();
+        };
+        let deathAnimation = new DeathAnimation(this.handler, this.x, this.y, lastFunction);
+        this.handler.getEntityManager().addEntity(deathAnimation);
+    }
     
 }
 

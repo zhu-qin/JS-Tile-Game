@@ -79,10 +79,9 @@ const Assets = {
     },
 
     createFireAnimation() {
-        
         for (let y = 6; y < 7 ; y ++) {
             for (let x = 0; x < 5; x ++) {
-                Assets.enemyFire.push(Assets.crop(Images.explosion, x*128, y*128, 128 , 128));
+                Assets.enemyFire[x + (y-6)*5] = Assets.crop(Images.explosion, x*128, y*128, 128 , 128);
             }
         }
     },
@@ -90,7 +89,7 @@ const Assets = {
     createSpinningRockAnimation() {
         for (let y = 0; y < 8; y ++) {
             for (let x = 0 ; x < 8; x ++) {
-                Assets.spinningRock.push(Assets.crop(Images.spinning_rock, x*256, y*256, 256, 256))
+                Assets.spinningRock[x +(y - 0)*8] = Assets.crop(Images.spinning_rock, x*256, y*256, 256, 256);
             }
         }
     },
@@ -98,34 +97,38 @@ const Assets = {
     createDeathAnimation() {
         for (let y = 1; y < 4; y++) {
             for (let x = 0; x < 4; x++) {
-                Assets.deathAnimation.push(Assets.crop(Images.death_animation, x*512, y*512, 512, 512));
+                Assets.deathAnimation[x + (y-1)*4] = Assets.crop(Images.death_animation, x*512, y*512, 512, 512)
             }
         }
     },
 
 
 
-    crop: function(image: Image, x: number, y: number, width: number, height: number): Image {
-        
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d')!;
-            canvas.width = width;
-            canvas.height = height;
-        ctx.drawImage(image, x, y, width, height, 0, 0, width, height);
+   crop: function(
+                    image: CanvasImageSource,
+                    x: number,
+                    y: number,
+                    width: number,
+                    height: number
+                    ): HTMLCanvasElement {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
 
-        const croppedImage = new Image();
-        croppedImage.src = canvas.toDataURL('image/png');
-        return croppedImage;
+                    const ctx = canvas.getContext('2d')!;
+                    ctx.drawImage(image, x, y, width, height, 0, 0, width, height);
+
+                    return canvas;
     },
 
     createTiles: function() {
         // Assets.grass = Assets.crop(Images.grass_tiles, 142, 142, 75, 75);
         Assets.grass = Assets.crop(Images.green_grass, 8, 8, 48, 48);
 
-        Assets.rock = Assets.crop(Images.tiles, 176, 128, 16, 16);
+        Assets.rock = Assets.crop(Images.rock_tile, 160, 193, 936, 877);
 
         // Assets.rock = Assets.crop(Images.stones, 15, 521, 107, 90);
-        Assets.dirt = Assets.crop(Images.tiles, 16, 96, 16, 16);
+        // Assets.dirt = Assets.crop(Images.tiles, 16, 96, 16, 16);
    
     }
 }

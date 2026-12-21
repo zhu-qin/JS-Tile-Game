@@ -8,9 +8,6 @@ import { GameCamera } from './graphics/game_camera.tsx';
 import {MouseManager} from './input/mouse_manager.tsx';
 import { UI } from './ui/ui.tsx';
 
-
-
-
 class Game {
     canvas: HTMLCanvasElement;
     context: CanvasRenderingContext2D;
@@ -25,13 +22,15 @@ class Game {
     gameCamera: GameCamera;
     ui: UI;
 
-    private lastFrameTime = 0;
-    private readonly fpsInterval = 1000 / 60;
+    lastFrameTime = 0;
+    fpsInterval = 1000 / 60;
 
     constructor(width: number, height: number) {
         this.width = width;
         this.height = height;
         this.running = false;
+        this.init();
+        
     }
 
     init() {
@@ -48,7 +47,7 @@ class Game {
         if (!ctx) {
             throw new Error("Could not initialize 2D context.");
         }
-
+        ctx.reset();
         this.context = ctx;
         this.handler = new Handler(this);
         this.gameCamera = new GameCamera(this.handler, 0, 0);
@@ -58,36 +57,48 @@ class Game {
         this.ui = new UI(this.handler);
       
         State.setState(this.gameState);
+
+        const startFunction = () => {
+                Assets.init();
+                this.tick();
+                this.render();
+            }
+
+        Images.loadImages(this.context, startFunction);
     }
 
     start() {
-       this.init() 
        if(this.running) {
             return;
        }
-       this.running = true;
-       const startFunction = () => {
-            Assets.init();
-            this.run();
-       }
-
-       Images.loadImages(this.context, startFunction);
-       
+       this.run();
+       this.running = true;       
     }
 
     stop() {
         if (!this.running) {
             return
         }
-        this.running = false
-        this.context.clearRect(0, 0, this.width, this.height);
+        cancelAnimationFrame(this.requestAnimationFrameID);
+        this.requestAnimationFrameID = null;
+        this.running = false;
+    }
+
+    continue() {
+        if (this.running) {
+            return
+        } else {
+            this.handler.getWorld().addPlayer();
+            this.running = true;
+            this.run();
+        }
     }
 
     run() {
         const loop = (timestamp: number) => {
             if (!this.running) return;
 
-            requestAnimationFrame(loop);
+            this.requestAnimationFrameID = requestAnimationFrame(loop);
 
             const elapsed = timestamp - this.lastFrameTime;
             if (elapsed < this.fpsInterval) return;

@@ -3,7 +3,7 @@ class Handler {
 
     static GAME_HEIGHT: number = 800;
     static GAME_WIDTH: number = 800;
-    static UI_HEIGHT: number = 100;
+    static UI_HEIGHT: number = 70;
 
 
     game: Game;

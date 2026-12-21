@@ -32,6 +32,7 @@ class EntityManager {
     }
  
     addPlayer(player: Player) {
+        this.entities = this.entities.filter((entity) => entity !== this.player);
         this.player = player;
         this.entities.push(player);
     }

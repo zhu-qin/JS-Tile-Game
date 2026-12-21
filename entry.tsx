@@ -10,16 +10,11 @@ function App() {
       <div>Welcome to survivor game</div>
       <button onClick={() => entry.game.start()}>Start Game</button>
       <button onClick={() => entry.game.stop()}>Stop Game</button>
+      <button onClick={() => entry.game.continue()}>Continue Game</button>
     </div>
  
   );
 }
-
-createRoot(rootElement).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
 
 class Entry {
     game: Game;
@@ -30,3 +25,10 @@ class Entry {
 
 
 let entry = new Entry()
+
+
+createRoot(rootElement).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);

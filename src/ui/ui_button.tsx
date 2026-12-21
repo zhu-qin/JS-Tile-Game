@@ -1,4 +1,4 @@
-
+import {Assets} from '../graphics/assets.tsx';
 
 class UIButton {
     constructor(handler: Handler, x:number, y: number, width: number, height: number) {
@@ -13,21 +13,19 @@ class UIButton {
 
     }
 
-    render(context, image) {
+    render(context) {
  
 
-context.strokeStyle = "#e74c3c";
-context.lineWidth = 2;
-context.strokeRect(this.x, this.y, this.width, this.height);
-
-
+        context.strokeStyle = "#474342";
+        context.lineWidth = 2;
+        context.strokeRect(this.x, this.y, this.width, this.height);
 
         let player = this.handler.getEntityManager().getPlayer()
         // context.font = "48px sans-serif";
         // context.fillStyle = "red";
         // context.textBaseline = "top";
         // context.fillText("Hello World", this.x, this.y);
-        context.drawImage(image,this.x,this.y, player.width*2, player.height*2);
+        context.drawImage(Assets.player,this.x + 10, this.y - 5, player.width*1.5, player.height*1.5);
     }
 }
 

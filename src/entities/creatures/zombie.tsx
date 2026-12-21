@@ -121,7 +121,8 @@ class Zombie extends Creature {
             this.getCollisionBounds(0,this.yMove).intersects(player.getCollisionBounds(0,0))
             ) {
                 if (this.attackTimer >= 20) {
-                    player.hurt(1);
+                    player.hurt(5);
+                    this.hurt(10);
                     this.attackTimer = 0
                 }
           
@@ -139,6 +140,10 @@ class Zombie extends Creature {
     }
 
     tick() {
+        if (this.handler.getEntityManager().getPlayer().active === false) {
+            return
+        }
+
         this.animateDown.tick();
 		this.animateUp.tick();
 		this.animateLeft.tick();
@@ -172,14 +177,14 @@ class Zombie extends Creature {
         let width = 32;
         let height = 48;
 
-        context.fillStyle = "#e9120e";
+        context.fillStyle = "#127a05";
         context.fillRect(
             this.x - this.handler.getGameCamera().xOffSet, 
             this.y - 12 - this.handler.getGameCamera().yOffSet, 
             (this.health/10)*32,
              6);
 
-        context.strokeStyle = "#e9120e";
+        context.strokeStyle = "#127a05";
         context.lineWidth = 1;
         context.strokeRect(this.x - this.handler.getGameCamera().xOffSet, 
             this.y - 12 - this.handler.getGameCamera().yOffSet, 

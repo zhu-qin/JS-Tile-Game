@@ -6,16 +6,20 @@ class DeathAnimation extends StaticEntity {
     isSolid: boolean = false;
     active: boolean = true;
 
-    constructor(handler: Handler, x: number, y: number) {
-        super(handler,x, y, 32, 32)
-        this.deathAnimation = new Animation(25, Assets.deathAnimation);
-        this.currentFrame = this.deathAnimation.getCurrentFrame()
+    constructor(handler: Handler, x: number, y: number, lastFunction: Function) {
+        super(handler,x, y, 32, 32);
+        this.lastFunction = lastFunction;
+        this.deathAnimation = new Animation(50, Assets.deathAnimation);
+        this.currentFrame = this.deathAnimation.getCurrentFrame();
     }
 
     tick() {
         this.deathAnimation.tick()
         if((this.deathAnimation.index  + 1 ) === this.deathAnimation.animationFrames.length) {
-            this.active = false
+            this.active = false;
+            if (this.lastFunction) {
+                this.lastFunction()
+            }
         }
     }
 

@@ -96,17 +96,21 @@ class Creature extends Entity {
     }
 
     hurt(damage: number) {
-    
-        this.health -= damage;
-       
-        if (this.health <= 0) {
+        if (this.active === false) {
+            return;
+        }
+
+        if (damage >= this.health) {
+            this.health = 0;
             this.active = false;
-            this.die()
+            this.die();
+        } else {
+            this.health -= damage;
         }
     }
 
     die() {
-        
+
     }
 
 
