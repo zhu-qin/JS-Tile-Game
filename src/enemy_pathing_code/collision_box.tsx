@@ -1,5 +1,5 @@
 import {Tile} from '../tiles/tile.tsx';
-import {StaticEntity} from '../entities/static_entities/static_entity.tsx';
+import {Tree} from '../entities/static_entities/tree.tsx';
 
 class CollisionBox {
 
@@ -11,14 +11,14 @@ class CollisionBox {
         this.handler = handler;
         this.createGrid();
         this.findPaddingBoxes();
-        // this.getPaddingForStaticEntities();
+        this.getPaddingForStaticEntities();
     }
 
     createGrid() {
      
-        this.collisionGridWidth = this.handler.getWorld().gameWidth*6;
-        this.collisionGridHeight = this.handler.getWorld().gameHeight*6;
-
+        this.collisionGridWidth = this.handler.getWorld().worldWidth*6;
+        this.collisionGridHeight = this.handler.getWorld().worldHeight*6;
+        
 
         this.collisionGrid = Array.from({ length: this.collisionGridWidth }, () =>
             Array.from({ length: this.collisionGridHeight }, () => 0)
@@ -26,8 +26,8 @@ class CollisionBox {
 
         let worldGrid = this.handler.getWorld().grid
 
-        for (let y = 0; y < this.handler.getWorld().gameHeight; y ++) {
-           for (let x = 0; x < this.handler.getWorld().gameWidth; x++) {
+        for (let y = 0; y < this.handler.getWorld().worldHeight; y ++) {
+           for (let x = 0; x < this.handler.getWorld().worldWidth; x++) {
                 let tileValue = worldGrid[x][y];
                 this.fillGridWithTileValue(x,y,tileValue);
             }
@@ -74,7 +74,7 @@ class CollisionBox {
     getPaddingForStaticEntities() {
         let entities = this.handler.getEntityManager().entities;
         entities.forEach((entity) => {
-            if (entity instanceof StaticEntity) {
+            if (entity instanceof Tree) {
                 this.getPaddingForStaticEntity(entity)
             }
         })
@@ -101,7 +101,7 @@ class CollisionBox {
 
 
     tick() {
-        this.getPaddingForStaticEntities();
+
     }
 
     render(context) {
@@ -136,6 +136,7 @@ class CollisionBox {
     }
 
 findPathFromEntityToGoal(target, entity) {
+   
     let player = target;
     // Use the center (+ 16) for both start and goal
     let firstCubeX = Math.floor((entity.x + 16) / (Tile.TILE_WIDTH / 6));

@@ -24,14 +24,14 @@ class GameCamera {
     checkBlankSpaces() {
         if (this.xOffSet < 0) {
             this.xOffSet = 0;
-        } else if (this.xOffSet > this.handler.getWorld().gameWidth*Tile.TILE_WIDTH - this.handler.getWidth()) {
-            this.xOffSet = this.handler.getWorld().gameWidth*Tile.TILE_WIDTH - this.handler.getWidth();
+        } else if (this.xOffSet > this.handler.getWorld().worldWidth*Tile.TILE_WIDTH - this.handler.getWidth()) {
+            this.xOffSet = this.handler.getWorld().worldWidth*Tile.TILE_WIDTH - this.handler.getWidth();
         }
 
         if (this.yOffSet < 0) {
             this.yOffSet = 0;
-        } else if (this.yOffSet > this.handler.getWorld().gameHeight*Tile.TILE_HEIGHT - this.handler.getHeight() + Handler.UI_HEIGHT) {
-            this.yOffSet = this.handler.getWorld().gameHeight*Tile.TILE_HEIGHT- this.handler.getHeight() + Handler.UI_HEIGHT;
+        } else if (this.yOffSet > this.handler.getWorld().worldHeight*Tile.TILE_HEIGHT - this.handler.getHeight() + Handler.UI_HEIGHT) {
+            this.yOffSet = this.handler.getWorld().worldHeight*Tile.TILE_HEIGHT- this.handler.getHeight() + Handler.UI_HEIGHT;
         }
     }
 

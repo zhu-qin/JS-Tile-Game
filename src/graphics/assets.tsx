@@ -29,22 +29,24 @@ const Assets = {
     grass: null,
     rock: null,
     dirt: null,
-
     tree: null,
     enemyFire: [],
     spinningRock: [],
     deathAnimation: [],
-
+    enemyPortalAnimation: [],
+    healthPotion: null,
+    
     init: function() {
         this.createAnimationsForPlayer();
         this.createAnimationsForEnemy();
         this.createFireAnimation();
         this.createSpinningRockAnimation();
         this.createDeathAnimation();
+        this.createEnemyPortal();
 
         Assets.createTiles();
         Assets.tree = Assets.crop(Images.tree, 0, 0, 265, 525);
-  
+        Assets.healthPotion = Assets.crop(Images.potions, 352,224, 32,32);
         Tile.init();
     },
 
@@ -79,11 +81,16 @@ const Assets = {
     },
 
     createFireAnimation() {
-        for (let y = 6; y < 7 ; y ++) {
+        for (let y = 7; y < 8 ; y ++) {
             for (let x = 0; x < 5; x ++) {
-                Assets.enemyFire[x + (y-6)*5] = Assets.crop(Images.explosion, x*128, y*128, 128 , 128);
+                Assets.enemyFire[x + (y-7)*5] = Assets.crop(Images.explosion, x*128, y*128, 128 , 128);
             }
         }
+
+         for (let i = 0; i < 5; i++) {
+            Assets.enemyFire[i+5] = Assets.enemyFire[4-i];
+         }
+
     },
 
     createSpinningRockAnimation() {
@@ -102,6 +109,17 @@ const Assets = {
         }
     },
 
+    createEnemyPortal() {
+        for (let y = 4; y < 5 ; y ++) {
+            for (let x = 0; x < 5; x ++) {
+                Assets.enemyPortalAnimation[x + (y-4)*5] = Assets.crop(Images.explosion, x*128, y*128, 128 , 128);
+            }
+        }
+
+         for (let i = 0; i < 5; i++) {
+            Assets.enemyPortalAnimation[i+5] = Assets.enemyPortalAnimation[4-i];
+         }
+    },
 
 
    crop: function(

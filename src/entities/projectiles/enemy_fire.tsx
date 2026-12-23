@@ -30,7 +30,7 @@ class EnemyFire extends Entity {
         this.attackTimer += 1
         let player = this.handler.getEntityManager().getPlayer()
         if (this.getCollisionBounds(0,0).intersects(player.getCollisionBounds(0,0)) && this.attackTimer >= 20) {
-            player.hurt(2);
+            player.hurt(4);
             this.attackTimer = 0;
         }
     }

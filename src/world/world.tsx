@@ -7,14 +7,15 @@ import {ZombieBomber} from "../entities/creatures/zombie_bomber.tsx";
 
 import { CollisionBox } from '../enemy_pathing_code/collision_box.tsx';
 import {Player} from "../entities/creatures/player.tsx";
+import {EnemyPortal} from "../entities/static_entities/enemy_portal.tsx";
 
 
 class World {
     handler: Handler;
     grid: number[][];
     currentWorld: Object;
-    gameWidth: number;
-    gameHeight: number;
+    worldWidth: number;
+    worldHeight: number;
     spawnX: number;
     spawnY: number;
     worldString: string;
@@ -27,8 +28,8 @@ class World {
         this.handler.setWorld(this);
         this.loadWorld(WorldOne);
         this.entityManager = new EntityManager(handler);
-        this.collisionBox = new CollisionBox(handler);
         this.createStaticEntities();
+        this.collisionBox = new CollisionBox(handler);
         this.addPlayer();
     }
 
@@ -43,34 +44,37 @@ class World {
     createStaticEntities() {
         this.loadStaticEntities();
         
-        this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
-        this.entityManager.addEntity(new Zombie(this.handler, 700, 500))
-        this.entityManager.addEntity(new Zombie(this.handler, 800, 800))
+        // this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
+        // this.entityManager.addEntity(new Zombie(this.handler, 700, 500))
+        // this.entityManager.addEntity(new Zombie(this.handler, 800, 800))
 
-        this.entityManager.addEntity(new ZombieBomber(this.handler, 450, 450))
-        this.entityManager.addEntity(new ZombieBomber(this.handler, 750, 550))
-        this.entityManager.addEntity(new ZombieBomber(this.handler, 850, 850))
+        // this.entityManager.addEntity(new ZombieBomber(this.handler, 450, 450))
+        // this.entityManager.addEntity(new ZombieBomber(this.handler, 750, 550))
+        // this.entityManager.addEntity(new ZombieBomber(this.handler, 850, 850))
 
 
+        this.entityManager.addEntity(new EnemyPortal(this.handler, 240, 816))
+        this.entityManager.addEntity(new EnemyPortal(this.handler, 816, 240))
+        this.entityManager.addEntity(new EnemyPortal(this.handler, 720, 816))
     }
 
     loadWorld(world) {
         this.currentWorld = world;
-        this.gameWidth = world.gameWidth;
-        this.gameHeight = world.gameHeight;
+        this.worldWidth = world.worldWidth;
+        this.worldHeight = world.worldHeight;
         this.spawnX = world.spawnX;
         this.spawnY = world.spawnY;
         this.worldString = world.worldString;
 
-        this.grid = Array.from({ length: this.gameWidth }, () =>
-            Array.from({ length: this.gameHeight }, () => 0)
+        this.grid = Array.from({ length: this.worldWidth }, () =>
+            Array.from({ length: this.worldHeight }, () => 0)
         );
 
         let stringWithNoSpaces = this.worldString.replace(/\s+/g, "");
 
-        for (let y = 0; y < this.gameHeight; y ++) {
-            for (let x = 0; x < this.gameWidth; x++) {
-                this.grid[x][y] = parseInt(stringWithNoSpaces[x + y*this.gameHeight])
+        for (let y = 0; y < this.worldHeight; y ++) {
+            for (let x = 0; x < this.worldWidth; x++) {
+                this.grid[x][y] = parseInt(stringWithNoSpaces[x + y*this.worldHeight])
             }
         }
     }
@@ -86,15 +90,22 @@ class World {
     }   
 
     tick() {
-        this.collisionBox.tick();
+        // this.collisionBox.tick();
         this.entityManager.tick();
     }
 
     render(context) {
-          for (let y = 0; y < this.gameHeight; y ++) {
-            for (let x = 0; x < this.gameWidth; x++) {
+        let gameCamera = this.handler.getGameCamera()
+
+        let xStart = Math.max(0, Math.floor(gameCamera.xOffSet/Tile.TILE_WIDTH));
+        let xEnd = Math.min(this.worldWidth, Math.floor((gameCamera.xOffSet + this.handler.getGame().width)/Tile.TILE_WIDTH + 1));
+
+        let yStart = Math.max(0, Math.floor(gameCamera.yOffSet/Tile.TILE_HEIGHT));
+        let yEnd = Math.min(this.worldHeight, Math.floor((gameCamera.yOffSet + this.handler.getGame().height)/Tile.TILE_HEIGHT + 1));
+
+          for (let y = yStart; y < yEnd; y ++) {
+            for (let x = xStart; x < xEnd; x++) {
                 let tileToRender = this.getTile(x,y)
-           
                 tileToRender.render(context, 
                     Math.floor(x*Tile.TILE_WIDTH - this.handler.getGameCamera().xOffSet), 
                     Math.floor(y*Tile.TILE_HEIGHT - this.handler.getGameCamera().yOffSet));

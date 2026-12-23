@@ -7,7 +7,8 @@ const imageFiles = [
     'spinning_rock',
     'death_animation',
     'green_grass',
-    'rock_tile'
+    'rock_tile',
+    'potions'
 ]
 
 

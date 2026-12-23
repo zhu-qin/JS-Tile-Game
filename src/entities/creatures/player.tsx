@@ -5,6 +5,10 @@ import { PlayerFireBall } from '../projectiles/player_fireball.tsx';
 import {DeathAnimation} from '../static_entities/death_animation.tsx';
  
 class Player extends Creature {
+
+    static maxHealth: number = 30;
+
+
     animateUp: Animation = null;
     animateDown: Animation = null;
     animateLeft: Animation = null;
@@ -21,6 +25,7 @@ class Player extends Creature {
     currentFrame: Image = null;
 
     attackTimer: number = 20;
+    inventory: Entity[]  = [];
 
     static projectileOffSet: Record<string, Object> = {
         "DR": {x: 16, y: 32},
@@ -55,7 +60,7 @@ class Player extends Creature {
         this.animateDownLeft = new Animation(50, Assets.playerDownLeft);
 
         this.speed = 3;
-        this.health = 20;
+        this.health = Player.maxHealth;
     }
 
     setCurrentFrame() {
@@ -151,7 +156,7 @@ class Player extends Creature {
         context.fillRect(
             this.x - this.handler.getGameCamera().xOffSet, 
             this.y - 2 - this.handler.getGameCamera().yOffSet, 
-            (this.health/20)*32,
+            (this.health/Player.maxHealth)*32,
              6);
 
         context.strokeStyle = "#0f52cffc";
@@ -177,6 +182,22 @@ class Player extends Creature {
         this.handler.getEntityManager().addEntity(deathAnimation);
     }
     
+    addItem(item: Item) {
+        this.inventory.push(item);
+    }
+
+    removeItem(item: Item) {
+        let indexOfItem = this.inventory.indexOf(item);
+        this.inventory.splice(indexOfItem, 1);
+    }
+
+    heal(healing: number) {
+        if (healing + this.health > Player.maxHealth) {
+            this.health = Player.maxHealth
+        } else {
+            this.health += healing;
+        }
+    }
 }
 
 export {Player}

@@ -1,6 +1,6 @@
 let WorldOne = {
-    gameWidth: 20,
-    gameHeight: 20,
+    worldWidth: 20,
+    worldHeight: 20,
     spawnX: 200,
     spawnY: 200,
     worldString:   `1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 

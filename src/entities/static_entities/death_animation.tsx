@@ -6,6 +6,7 @@ class DeathAnimation extends StaticEntity {
     isSolid: boolean = false;
     active: boolean = true;
 
+
     constructor(handler: Handler, x: number, y: number, lastFunction: Function) {
         super(handler,x, y, 32, 32);
         this.lastFunction = lastFunction;

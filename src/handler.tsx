@@ -57,6 +57,10 @@ class Handler {
         return this.world.collisionBox;
     }
 
+    getMouseManager() {
+        return this.game.mouseManager;
+    }
+
 }
 
 export {Handler}

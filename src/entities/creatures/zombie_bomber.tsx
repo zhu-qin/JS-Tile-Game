@@ -3,7 +3,8 @@ import { Assets } from '../../graphics/assets.tsx';
 import { Animation } from '../../graphics/animation.tsx';
 import {EnemyFire} from '../projectiles/enemy_fire.tsx';
 import {DeathAnimation} from '../static_entities/death_animation.tsx';
-
+import {HealthPotion} from '../items/health_potion.tsx';
+ 
 class ZombieBomber extends Creature { 
 
     pathToPlayer: number[][];
@@ -153,6 +154,10 @@ class ZombieBomber extends Creature {
 
 
     tick() {
+
+        if (this.handler.getEntityManager().getPlayer().active === false) {
+            return
+        }
   
         this.animateDown.tick();
 		this.animateUp.tick();
@@ -277,7 +282,11 @@ class ZombieBomber extends Creature {
     }
 
     die() {
-        let deathAnimation = new DeathAnimation(this.handler, this.x, this.y);
+        let spawnHealth = () => {
+            this.handler.getEntityManager().addEntity(new HealthPotion(this.handler, this.x, this.y));
+        }
+
+        let deathAnimation = new DeathAnimation(this.handler, this.x, this.y, spawnHealth);
         this.handler.getEntityManager().addEntity(deathAnimation);
     }
 

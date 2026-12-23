@@ -23,7 +23,7 @@ class UIHealthBar extends UIButton {
         context.fillRect(
             this.x + 10, 
             this.y + 20, 
-            (player.health/20)*190,
+            (player.health/30)*190,
              30);
 
         context.strokeStyle = "#0f52cffc";
