@@ -1,4 +1,5 @@
 import {UIButton} from './ui_button.tsx';
+import {Player} from '../entities/creatures/player.tsx';
 
 
 class UIHealthBar extends UIButton {
@@ -23,7 +24,7 @@ class UIHealthBar extends UIButton {
         context.fillRect(
             this.x + 10, 
             this.y + 20, 
-            (player.health/30)*190,
+            (player.health/Player.maxHealth)*190,
              30);
 
         context.strokeStyle = "#0f52cffc";

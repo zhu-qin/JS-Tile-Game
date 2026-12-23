@@ -47,6 +47,8 @@ const Assets = {
         Assets.createTiles();
         Assets.tree = Assets.crop(Images.tree, 0, 0, 265, 525);
         Assets.healthPotion = Assets.crop(Images.potions, 352,224, 32,32);
+        Assets.powerPotion = Assets.crop(Images.potions, 160,224, 32,32);
+        Assets.clearPotion = Assets.crop(Images.potions, 352,192, 32,32);
         Tile.init();
     },
 

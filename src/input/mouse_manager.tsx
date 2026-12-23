@@ -1,8 +1,6 @@
-import {Tree} from '../entities/static_entities/tree.tsx';
-
 class MouseManager {
 
-    listeners: Function[] = [];
+    potionListeners: Function[] = [];
     constructor(handler: Handler) {
         this.handler = handler;
         this.init();
@@ -26,15 +24,21 @@ class MouseManager {
              const rect = canvas.getBoundingClientRect();
              this.mouse.x = (e.clientX - rect.left) * (canvas.width / rect.width);
              this.mouse.y = (e.clientY - rect.top) * (canvas.height / rect.height);
-       
-            this.listeners.forEach((listener) => {
-                listener(this);
-            })
+             this.mouse.clicked = true;
+         
+             if (this.handler.getGame().running) {
+                this.potionListeners.forEach((listener) => {
+                    listener(this);
+                })
+             }    
+            
         });
+
+
     }
 
-    addListener(listener) {
-        this.listeners.push(listener);
+    addPotionListener(listener) {
+        this.potionListeners.push(listener);
     }
 
     tick() {

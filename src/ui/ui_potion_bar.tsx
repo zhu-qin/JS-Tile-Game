@@ -1,10 +1,13 @@
 import {UIButton} from './ui_button.tsx';
 import {Assets} from '../graphics/assets.tsx';
 import {HealthPotion} from '../entities/items/health_potion.tsx';
+import {PowerPotion} from '../entities/items/power_potion.tsx';
+import {ClearPotion} from '../entities/items/clear_potion.tsx';
 
 
 
 class UIPotionBar extends UIButton {
+
 
     mouseManager: MouseManager;
 
@@ -14,18 +17,19 @@ class UIPotionBar extends UIButton {
     }
 
     init() {
-        // this.mouseManager = this.handler.getMouseManager();
-        this.handler.getMouseManager().addListener(this.mouseListener.bind(this));
+        this.handler.getMouseManager().addPotionListener(this.mouseListenerHealthPotion.bind(this));
+        this.handler.getMouseManager().addPotionListener(this.mouseListenerPowerPotion.bind(this));
+        this.handler.getMouseManager().addPotionListener(this.mouseListenerClearPotion.bind(this));
     }
 
     tick() {
 
     }
 
-    mouseListener(mouseManager: MouseManager) {
-        if (mouseManager.mouse.x > this.x + 10 && mouseManager.mouse.x < this.x + 62 && 
-            mouseManager.mouse.y > this.y +10 && mouseManager.mouse.y < this.y + 62) {
-           
+    mouseListenerHealthPotion(mouseManager: MouseManager) {
+        if (mouseManager.mouse.x > this.x + 13 && mouseManager.mouse.x < this.x + 65 && 
+            mouseManager.mouse.y > this.y + 10 && mouseManager.mouse.y < this.y + 62) {
+               
             let player = this.handler.getEntityManager().getPlayer();
             let healthPotions = player.inventory.filter((potion) => potion instanceof HealthPotion)
             if (healthPotions[0]) {
@@ -35,45 +39,93 @@ class UIPotionBar extends UIButton {
         
     }
 
-    render(context) {
+    mouseListenerPowerPotion(mouseManager: MouseManager) {
+        if (mouseManager.mouse.x > this.x + 78 && mouseManager.mouse.x < this.x + 130 && 
+            mouseManager.mouse.y > this.y + 10 && mouseManager.mouse.y < this.y + 62) {
+            let player = this.handler.getEntityManager().getPlayer();
+            let powerPotions = player.inventory.filter((potion) => potion instanceof PowerPotion)
+            if (powerPotions[0]) {
+                powerPotions[0].use();
+            }
+        }
+        
+    }
 
+     mouseListenerClearPotion(mouseManager: MouseManager) {
+        if (mouseManager.mouse.x > this.x + 143 && mouseManager.mouse.x < this.x + 195 && 
+            mouseManager.mouse.y > this.y + 10 && mouseManager.mouse.y < this.y + 62) {
+               
+            let player = this.handler.getEntityManager().getPlayer();
+            let clearPotions = player.inventory.filter((potion) => potion instanceof ClearPotion)
+            if (clearPotions[0]) {
+                clearPotions[0].use();
+            }
+        }
+        
+    }
+
+    drawHealthPotion(context) {
         let player = this.handler.getEntityManager().getPlayer();
-
-
-        context.strokeStyle = "#474342";
-        context.lineWidth = 2;
-        context.strokeRect(this.x, this.y, this.width, this.height);
-
         let healthPotions = player.inventory.filter((potion) => potion instanceof HealthPotion)
 
+      
         context.drawImage(Assets.healthPotion, 
-            this.x + 10 , 
+            this.x + 13 , 
+            this.y + 10, 
+            52, 
+            52); 
+     
+        context.strokeText(healthPotions.length, this.x + 42, this.y + 55);
+        context.fillText(healthPotions.length, this.x + 42, this.y + 55);
+    }
+
+    drawPowerPotion(context) {
+        let player = this.handler.getEntityManager().getPlayer();
+        let powerPotions = player.inventory.filter((potion) => potion instanceof PowerPotion)
+
+         context.drawImage(Assets.powerPotion, 
+            this.x + 78, 
             this.y + 10, 
             52, 
             52); 
 
+        context.strokeText(powerPotions.length, this.x + 110, this.y + 55);
+        context.fillText(powerPotions.length, this.x + 110, this.y + 55);
+    }
 
-            context.save();
-            context.font = "bold 24px sans-serif";
-            context.lineJoin = "round"; // Prevents spiky corners on thick strokes
-            context.lineWidth = 6;
-
-            // 1. Draw the outline first
-            context.strokeStyle = "rgba(0, 0, 0, 0.85)";
-            context.strokeText(healthPotions.length, this.x + 42, this.y + 55);
-
-            // 2. Fill the inner text second
-            context.fillStyle = "#e1ab0aca";
-            context.fillText(healthPotions.length, this.x + 42, this.y + 55);
-            context.restore();    
-
-        // context.font = "bold 24px Arial";
-        // context.fillStyle = "#e1ab0aca";
-
-        context.fillText(healthPotions.length, this.x + 44, this.y + 55);    
+    drawClearPotion(context) {
+         let player = this.handler.getEntityManager().getPlayer();
+        let clearPotions = player.inventory.filter((potion) => potion instanceof ClearPotion)
 
 
+        context.drawImage(Assets.clearPotion, 
+            this.x + 143, 
+            this.y + 10, 
+            52, 
+            52); 
 
+        context.strokeText(clearPotions.length, this.x + 172, this.y + 55);
+        context.fillText(clearPotions.length, this.x + 172, this.y + 55);
+    }
+
+
+    render(context) {
+        context.strokeStyle = "#474342";
+        context.lineWidth = 2;
+        context.strokeRect(this.x, this.y, this.width, this.height);
+
+        context.save();
+        context.font = "bold 24px sans-serif";
+        context.lineJoin = "round"; // Prevents spiky corners on thick strokes
+        context.lineWidth = 6;
+        context.strokeStyle = "rgba(0, 0, 0, 0.85)";
+        context.fillStyle = "#e1ab0aca";
+
+        this.drawHealthPotion(context);
+        this.drawPowerPotion(context);
+        this.drawClearPotion(context);  
+
+        context.restore();  
 
     }
 }

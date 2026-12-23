@@ -5,6 +5,7 @@ import { Assets } from '../../graphics/assets.tsx';
 class HealthPotion extends Entity {
 
     isSolid: boolean = false;
+    countDownTimer: number = 1000;
 
     constructor(handler: Handler, x: number, y: number) {
         super(handler,x,y, 32,32);

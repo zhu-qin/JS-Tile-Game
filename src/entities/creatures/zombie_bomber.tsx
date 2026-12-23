@@ -4,6 +4,8 @@ import { Animation } from '../../graphics/animation.tsx';
 import {EnemyFire} from '../projectiles/enemy_fire.tsx';
 import {DeathAnimation} from '../static_entities/death_animation.tsx';
 import {HealthPotion} from '../items/health_potion.tsx';
+import {PowerPotion} from '../items/power_potion.tsx';
+import {ClearPotion} from '../items/clear_potion.tsx';
  
 class ZombieBomber extends Creature { 
 
@@ -282,11 +284,25 @@ class ZombieBomber extends Creature {
     }
 
     die() {
-        let spawnHealth = () => {
-            this.handler.getEntityManager().addEntity(new HealthPotion(this.handler, this.x, this.y));
-        }
+        const roll1To10 = Math.floor(Math.random() * 10) + 1;
+        let functionToRun = undefined;
 
-        let deathAnimation = new DeathAnimation(this.handler, this.x, this.y, spawnHealth);
+        if (roll1To10 >= 1 && roll1To10 <=6) {
+            functionToRun = () => {
+                this.handler.getEntityManager().addEntity(new HealthPotion(this.handler, this.x, this.y))
+            };
+        } else if (roll1To10 > 6 && roll1To10 <= 8) {
+            functionToRun = () => {
+                this.handler.getEntityManager().addEntity(new PowerPotion(this.handler, this.x, this.y))
+            };
+        } else if (roll1To10 > 8 && roll1To10 <= 10) {
+             functionToRun = () => {
+                this.handler.getEntityManager().addEntity(new ClearPotion(this.handler, this.x, this.y))
+            };
+        }
+        
+
+        let deathAnimation = new DeathAnimation(this.handler, this.x, this.y, functionToRun);
         this.handler.getEntityManager().addEntity(deathAnimation);
     }
 
