@@ -8,9 +8,45 @@ import {ZombieBomber} from "../entities/creatures/zombie_bomber.tsx";
 import { CollisionBox } from '../enemy_pathing_code/collision_box.tsx';
 import {Player} from "../entities/creatures/player.tsx";
 import {EnemyPortal} from "../entities/static_entities/enemy_portal.tsx";
+import {EnemyFire} from "../entities/projectiles/enemy_fire.tsx";
 
 
 class World {
+    static levels: Record<number, Object> = {
+        0: {
+            level: 1,
+            zombieCount: 0,
+            zombieBomberCount: 2,
+            enemyFireDamage: 4
+        },
+        40: {
+            level: 2,
+            zombieCount: 0,
+            zombieBomberCount: 3,
+            enemyFireDamage: 7,
+
+        },
+        100: {
+            level: 3,
+            zombieCount: 1,
+            zombieBomberCount: 4,
+            enemyFireDamage: 12,
+        },
+        180: {
+            level: 4,
+            zombieCount: 1,
+            zombieBomberCount: 5,
+            enemyFireDamage: 19,
+        },
+        260: {
+            level: 5,
+            zombieCount: 1,
+            zombieBomberCount: 6,
+            enemyFireDamage: 30,
+        },
+    };
+
+
     handler: Handler;
     grid: number[][];
     currentWorld: Object;
@@ -22,6 +58,8 @@ class World {
 
     entityManager: EntityManager;
     collisionBox: CollisionBox;
+    score: number = 0;
+    currentLevel: number = 1;
 
     constructor(handler: Handler) {
         this.handler = handler
@@ -31,9 +69,9 @@ class World {
         this.createStaticEntities();
         this.collisionBox = new CollisionBox(handler);
         this.addPlayer();
+
     }
 
-    
     addPlayer() {
         this.player = new Player(this.handler, 200, 200);
         this.player.x = this.spawnX;
@@ -43,16 +81,6 @@ class World {
 
     createStaticEntities() {
         this.loadStaticEntities();
-        
-        // this.entityManager.addEntity(new Zombie(this.handler, 400, 400))
-        // this.entityManager.addEntity(new Zombie(this.handler, 700, 500))
-        // this.entityManager.addEntity(new Zombie(this.handler, 800, 800))
-
-        // this.entityManager.addEntity(new ZombieBomber(this.handler, 450, 450))
-        // this.entityManager.addEntity(new ZombieBomber(this.handler, 750, 550))
-        // this.entityManager.addEntity(new ZombieBomber(this.handler, 850, 850))
-
-
         this.entityManager.addEntity(new EnemyPortal(this.handler, 240, 816))
         this.entityManager.addEntity(new EnemyPortal(this.handler, 816, 240))
         this.entityManager.addEntity(new EnemyPortal(this.handler, 720, 816))
@@ -79,6 +107,19 @@ class World {
         }
     }
 
+    loadLevel() {
+        let levels = [0, 40, 100, 180, 260, 500]
+        for (let i = 0; i < levels.length - 1; i ++) {
+            if (this.score >= levels[i] && this.score < levels[i + 1]) {
+                let level = World.levels[levels[i]];
+                EnemyPortal.numberOfZombies = level.zombieCount;
+                EnemyPortal.numberOfZombieBombers = level.zombieBomberCount;
+                EnemyFire.levelDamage = level.enemyFireDamage;
+                this.currentLevel = level.level;
+            }
+        }
+    }
+
     loadStaticEntities() {
         this.currentWorld.treeSpawns.forEach((treeSpawn) => {
             this.handler.getEntityManager().addEntity(new Tree(this.handler, treeSpawn.x, treeSpawn.y));
@@ -90,6 +131,7 @@ class World {
     }   
 
     tick() {
+        this.loadLevel();
         // this.collisionBox.tick();
         this.entityManager.tick();
     }

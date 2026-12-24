@@ -4,6 +4,9 @@ import {UIButton} from './ui_button.tsx';
 import {UIHealthBar} from './ui_health_bar.tsx';
 import {UIMenuButton} from './ui_menu_button.tsx';
 import {UIPotionBar} from './ui_potion_bar.tsx';
+import {UIScore} from './ui_score.tsx';
+
+
 class UI {
 
     buttons: UIButton[] = [];
@@ -24,9 +27,10 @@ class UI {
             this.addButton(healthBar);
         let potionBar = new UIPotionBar(this.handler, 280, 730, 210, 70);
             this.addButton(potionBar);
-
         let menuButton = new UIMenuButton(this.handler, 490, 730, 100, 70);
             this.addButton(menuButton);
+        let score = new UIScore(this.handler, 590, 730, 210, 70);
+            this.addButton(score);
         
     }
 

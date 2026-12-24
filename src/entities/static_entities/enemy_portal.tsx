@@ -11,7 +11,7 @@ class EnemyPortal extends StaticEntity {
 
     isSolid: boolean = false;
     active: boolean = true;
-    spawnCoolDown: number = 600;
+    spawnCoolDown: number = 200;
 
     constructor(handler: Handler, x: number, y: number, lastFunction: Function) {
         super(handler,x, y, 96, 96);

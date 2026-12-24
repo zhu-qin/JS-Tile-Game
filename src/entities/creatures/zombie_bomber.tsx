@@ -303,6 +303,7 @@ class ZombieBomber extends Creature {
 
         let deathAnimation = new DeathAnimation(this.handler, this.x, this.y, functionToRun);
         this.handler.getEntityManager().addEntity(deathAnimation);
+        this.handler.getWorld().score += 10;
     }
 
 }
