@@ -26,6 +26,7 @@ class Player extends Creature {
 
     attackTimer: number = 20;
     inventory: Entity[]  = [];
+  
 
     static projectileOffSet: Record<string, Object> = {
         "DR": {x: 16, y: 32},
@@ -176,7 +177,7 @@ class Player extends Creature {
     die() {
         let lastFunction = () => {
             let game = this.handler.getGame();
-            game.stop();
+            game.pauseGame();
         };
         let deathAnimation = new DeathAnimation(this.handler, this.x, this.y, lastFunction);
         this.handler.getEntityManager().addEntity(deathAnimation);

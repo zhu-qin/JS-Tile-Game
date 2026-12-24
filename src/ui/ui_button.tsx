@@ -21,10 +21,6 @@ class UIButton {
         context.strokeRect(this.x, this.y, this.width, this.height);
 
         let player = this.handler.getEntityManager().getPlayer()
-        // context.font = "48px sans-serif";
-        // context.fillStyle = "red";
-        // context.textBaseline = "top";
-        // context.fillText("Hello World", this.x, this.y);
         context.drawImage(Assets.player,this.x + 10, this.y - 5, player.width*1.5, player.height*1.5);
     }
 }

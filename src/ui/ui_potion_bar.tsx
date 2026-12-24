@@ -115,7 +115,7 @@ class UIPotionBar extends UIButton {
         context.strokeRect(this.x, this.y, this.width, this.height);
 
         context.save();
-        context.font = "bold 24px sans-serif";
+        context.font = "bold 18px sans-serif";
         context.lineJoin = "round"; // Prevents spiky corners on thick strokes
         context.lineWidth = 6;
         context.strokeStyle = "rgba(0, 0, 0, 0.85)";

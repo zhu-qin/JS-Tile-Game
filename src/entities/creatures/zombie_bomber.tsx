@@ -156,7 +156,6 @@ class ZombieBomber extends Creature {
 
 
     tick() {
-
         if (this.handler.getEntityManager().getPlayer().active === false) {
             return
         }

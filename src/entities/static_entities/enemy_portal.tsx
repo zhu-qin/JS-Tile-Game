@@ -7,7 +7,7 @@ import {Zombie} from '../creatures/zombie.tsx';
 class EnemyPortal extends StaticEntity {
 
     static numberOfZombies: number = 0;
-    static numberOfZombieBombers: number = 1;
+    static numberOfZombieBombers: number = 3;
 
     isSolid: boolean = false;
     active: boolean = true;

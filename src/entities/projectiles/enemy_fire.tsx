@@ -18,6 +18,7 @@ class EnemyFire extends Entity {
 
 
     tick() {
+        
         this.fireAnimation.tick();
         this.checkAttacks();
         this.countDownTimer --;

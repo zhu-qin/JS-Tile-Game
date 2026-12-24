@@ -7,10 +7,7 @@ const rootElement = document.getElementById('root')!;
 function App() {
   return (
     <div>
-      <div>Welcome to survivor game</div>
-      <button onClick={() => entry.game.start()}>Start Game</button>
-      <button onClick={() => entry.game.stop()}>Stop Game</button>
-      <button onClick={() => entry.game.continue()}>Continue Game</button>
+      
     </div>
  
   );

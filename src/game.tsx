@@ -21,6 +21,7 @@ class Game {
     mouseManager: MouseManager;
     gameCamera: GameCamera;
     ui: UI;
+    isPaused: boolean = true;
 
     lastFrameTime = 0;
     fpsInterval = 1000 / 60;
@@ -60,8 +61,8 @@ class Game {
 
         const startFunction = () => {
                 Assets.init();
-                this.tick();
-                this.render();
+                this.start();
+                this.pauseGame();
             }
 
         Images.loadImages(this.context, startFunction);
@@ -76,28 +77,37 @@ class Game {
     }
 
     stop() {
-        if (!this.running) {
-            return
+        if (this.requestAnimationFrameID !== null) {
+            cancelAnimationFrame(this.requestAnimationFrameID);
+            this.requestAnimationFrameID = null;
         }
-        cancelAnimationFrame(this.requestAnimationFrameID);
-        this.requestAnimationFrameID = null;
         this.running = false;
     }
 
-    continue() {
+    restart() {
         if (this.running) {
             return
         } else {
-            this.handler.getWorld().addPlayer();
+            this.gameState = new GameState(this.handler);
+            State.setState(this.gameState);
             this.running = true;
             this.run();
         }
     }
 
-    run() {
-        const loop = (timestamp: number) => {
-            if (!this.running) return;
+    pauseGame() {
+        this.running = false;
+    }
 
+    unPauseGame() {
+        this.running = true;
+    }
+
+    run() {
+        this.stop();
+        this.running = true;
+
+        const loop = (timestamp: number) => {
             this.requestAnimationFrameID = requestAnimationFrame(loop);
 
             const elapsed = timestamp - this.lastFrameTime;
@@ -105,12 +115,14 @@ class Game {
 
             this.lastFrameTime = timestamp - (elapsed % this.fpsInterval);
 
-            this.tick();
+            if (this.running) {
+                this.tick();
+            }
             this.render();
         };
 
         this.lastFrameTime = performance.now();
-        requestAnimationFrame(loop);
+        this.requestAnimationFrameID = requestAnimationFrame(loop);
     }
 
     tick() {
@@ -129,7 +141,6 @@ class Game {
         this.gameState.render(this.context);
         this.context.restore();
         this.ui.render(this.context)
-
     }
 }
 

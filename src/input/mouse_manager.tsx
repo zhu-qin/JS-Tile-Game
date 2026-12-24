@@ -1,6 +1,7 @@
 class MouseManager {
 
     potionListeners: Function[] = [];
+    menuListeners: Function[] = [];
     constructor(handler: Handler) {
         this.handler = handler;
         this.init();
@@ -26,12 +27,14 @@ class MouseManager {
              this.mouse.y = (e.clientY - rect.top) * (canvas.height / rect.height);
              this.mouse.clicked = true;
          
-             if (this.handler.getGame().running) {
+             if (this.handler.getGame().running && this.handler.getEntityManager().getPlayer().active) {
                 this.potionListeners.forEach((listener) => {
                     listener(this);
                 })
-             }    
-            
+             } 
+             
+            this.menuListeners.forEach((listener) => listener(this));
+             
         });
 
 
@@ -39,6 +42,10 @@ class MouseManager {
 
     addPotionListener(listener) {
         this.potionListeners.push(listener);
+    }
+
+    addMenuListener(listener){
+        this.menuListeners.push(listener);
     }
 
     tick() {
