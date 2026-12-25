@@ -17,6 +17,10 @@ class KeyManager {
         const { signal } = this.controller;
 
         window.addEventListener('keydown', (event) => {
+            if (!this.handler.getEntityManager().getPlayer().active) {
+                return
+            }
+
             const tag = (event.target as HTMLElement)?.tagName;
             if (event.key === " " && tag !== "INPUT" && tag !== "TEXTAREA") {
                 event.preventDefault();
@@ -32,6 +36,10 @@ class KeyManager {
         }, { signal });
 
         window.addEventListener('keyup', (event) => {
+            if (!this.handler.getEntityManager().getPlayer().active) {
+                return
+            }
+            
             const tag = (event.target as HTMLElement)?.tagName;
             if (event.key === " " && tag !== "INPUT" && tag !== "TEXTAREA") {
                 event.preventDefault();

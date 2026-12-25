@@ -51,6 +51,8 @@ class EntityManager {
         this.projectiles.splice(indexOfProjectile, 1);
     }
 
+    
+
     tick() {
         this.entities.forEach((entity) => {
             entity.tick();
