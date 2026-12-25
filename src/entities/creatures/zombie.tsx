@@ -47,8 +47,6 @@ class Zombie extends Creature {
         this.animateUpLeft = new Animation(50, Assets.enemyUpLeft);
         this.animateDownRight = new Animation(50, Assets.enemyDownRight);
         this.animateDownLeft = new Animation(50, Assets.enemyDownLeft);
-
-        this.health = 16;
     }
 
     setCurrentFrame() {
@@ -123,8 +121,8 @@ class Zombie extends Creature {
             this.getCollisionBounds(0,this.yMove).intersects(player.getCollisionBounds(0,0))
             ) {
                 if (this.attackTimer >= 20) {
-                    player.hurt(10);
-                    this.hurt(16);
+                    player.hurt(20);
+                    this.hurt(Creature.DEFAULT_HEALTH);
                     this.attackTimer = 0
                 }
           
@@ -139,6 +137,7 @@ class Zombie extends Creature {
     die() {
         let deathAnimation = new DeathAnimation(this.handler, this.x, this.y);
         this.handler.getEntityManager().addEntity(deathAnimation);
+        this.handler.getWorld().score += 10;
     }
 
     tick() {
@@ -183,7 +182,7 @@ class Zombie extends Creature {
         context.fillRect(
             this.x - this.handler.getGameCamera().xOffSet, 
             this.y - 12 - this.handler.getGameCamera().yOffSet, 
-            (this.health/16)*32,
+            (this.health/Creature.DEFAULT_HEALTH)*32,
              6);
 
         context.strokeStyle = "#127a05";

@@ -28,14 +28,14 @@ class UIMenuButton extends UIButton {
     showMenu(context) {
 
         let game = this.handler.getGame();
-        context.fillStyle = "#5a645a";
+        context.fillStyle = "#b8afad";
         context.fillRect(this.menuObject.x, this.menuObject.y, this.menuObject.width, this.menuObject.height);
         context.strokeStyle = "#474342";
         context.lineWidth = 3;
         context.strokeRect(this.menuObject.x, this.menuObject.y, this.menuObject.width, this.menuObject.height);
 
         context.save();
-        context.font = "bold 30px sans-serif";
+        context.font = "30px sans-serif";
         context.lineJoin = "round"; // Prevents spiky corners on thick strokes
         context.lineWidth = 6;
         context.strokeStyle = "rgba(0, 0, 0, 0.85)";
@@ -101,6 +101,7 @@ class UIMenuButton extends UIButton {
                 player.active = true;
                 player.x = 200;
                 player.y = 200;
+                player.invulnerability = 200;
 
                 this.handler.getEntityManager().addPlayer(player)
                 this.handler.getGame().unPauseGame();
@@ -149,6 +150,7 @@ class UIMenuButton extends UIButton {
             mouseManager.mouse.y > this.menuObject.y + 230 && mouseManager.mouse.y < this.menuObject.y + 270
         ) {
             if (!this.handler.getGame().running) {
+                this.handler.getWorld().resetToLevelOne();
                 this.handler.getGame().restart();
             } 
         }
@@ -194,9 +196,12 @@ class UIMenuButton extends UIButton {
         if (!this.handler.getGame().running) {
             this.showMenu(context)
         }
+        
         context.strokeStyle = "#474342";
         context.lineWidth = 2;
         context.strokeRect(this.x, this.y, this.width, this.height);
+        context.fillStyle = "#ffffff";
+        context.fillRect(this.x + 10, this.y + 15, this.width - 20, 40);
         context.strokeRect(this.x + 10, this.y + 15, this.width - 20, 40);
 
         context.save();

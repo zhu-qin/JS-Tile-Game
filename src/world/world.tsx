@@ -9,6 +9,7 @@ import { CollisionBox } from '../enemy_pathing_code/collision_box.tsx';
 import {Player} from "../entities/creatures/player.tsx";
 import {EnemyPortal} from "../entities/static_entities/enemy_portal.tsx";
 import {EnemyFire} from "../entities/projectiles/enemy_fire.tsx";
+import {PlayerFireBall} from "../entities/projectiles/player_fireball.tsx";
 
 
 class World {
@@ -77,6 +78,16 @@ class World {
         this.player.x = this.spawnX;
         this.player.y = this.spawnY;
         this.entityManager.addPlayer(this.player);
+    }
+
+    resetToLevelOne() {
+        Player.maxHealth = 30;
+        PlayerFireBall.fireBallDamage = 3;
+        EnemyPortal.numberOfZombies = 0;
+        EnemyPortal.numberOfZombieBombers = 2;
+        EnemyFire.levelDamage = 4;
+        this.currentLevel = 1;
+
     }
 
     createStaticEntities() {

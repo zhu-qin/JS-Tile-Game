@@ -23,6 +23,29 @@ class UIPotionBar extends UIButton {
     }
 
     tick() {
+        if (this.handler.getKeyManager().consumeJustPressed("e")) {
+            let player = this.handler.getEntityManager().getPlayer();
+            let healthPotions = player.inventory.filter((potion) => potion instanceof HealthPotion)
+            if (healthPotions[0]) {
+                healthPotions[0].use();
+            }
+        }
+
+        if (this.handler.getKeyManager().consumeJustPressed("r")) {
+            let player = this.handler.getEntityManager().getPlayer();
+            let powerPotions = player.inventory.filter((potion) => potion instanceof PowerPotion)
+            if (powerPotions[0]) {
+                powerPotions[0].use();
+            }
+        }
+
+        if (this.handler.getKeyManager().consumeJustPressed("f")) {
+            let player = this.handler.getEntityManager().getPlayer();
+            let clearPotions = player.inventory.filter((potion) => potion instanceof ClearPotion)
+            if (clearPotions[0]) {
+                clearPotions[0].use();
+            }
+        }
 
     }
 
@@ -74,6 +97,9 @@ class UIPotionBar extends UIButton {
             this.y + 10, 
             52, 
             52); 
+
+        context.strokeText("E", this.x + 20, this.y + 32);
+        context.fillText("E", this.x + 20, this.y + 32);
      
         context.strokeText(healthPotions.length, this.x + 42, this.y + 55);
         context.fillText(healthPotions.length, this.x + 42, this.y + 55);
@@ -88,6 +114,8 @@ class UIPotionBar extends UIButton {
             this.y + 10, 
             52, 
             52); 
+        context.strokeText("R", this.x + 88, this.y + 32);
+        context.fillText("R", this.x + 88, this.y + 32);
 
         context.strokeText(powerPotions.length, this.x + 110, this.y + 55);
         context.fillText(powerPotions.length, this.x + 110, this.y + 55);
@@ -103,6 +131,8 @@ class UIPotionBar extends UIButton {
             this.y + 10, 
             52, 
             52); 
+        context.strokeText("F", this.x + 150, this.y + 32);
+        context.fillText("F", this.x + 150, this.y + 32);
 
         context.strokeText(clearPotions.length, this.x + 172, this.y + 55);
         context.fillText(clearPotions.length, this.x + 172, this.y + 55);

@@ -27,22 +27,32 @@ class Entity {
         return new Rectangle(this.x + this.bounds.x + xPositionChange, this.y +this.bounds.y + yPositionChange, this.bounds.width, this.bounds.height);
     }
 
-    checkCollisionWithOtherEntities(xPositionChange, yPositionChange) {
-        let entities = this.handler.getEntityManager().getEntities();
-        for (let i = 0; i < entities.length; i++) {
-            if (entities[i] === this) {
-                continue;
+   checkCollisionWithOtherEntities(xPositionChange: number, yPositionChange: number): boolean {
+            const entities = this.handler.getEntityManager().getEntities();
+            const currentBounds = this.getCollisionBounds(0, 0);
+            const nextBounds = this.getCollisionBounds(xPositionChange, yPositionChange);
+
+            for (let i = 0; i < entities.length; i++) {
+                const other = entities[i];
+
+                if (other === this || !other.isSolid) {
+                    continue;
+                }
+
+                const otherBounds = other.getCollisionBounds(0, 0);
+
+                // Already overlapping this entity: ignore collision until completely clear
+                if (currentBounds.intersects(otherBounds)) {
+                    continue;
+                }
+
+                // Not overlapping yet: block entering it
+                if (nextBounds.intersects(otherBounds)) {
+                    return true;
+                }
             }
 
-            if(entities[i].isSolid === false) {
-                continue;
-            }
-
-            if (this.getCollisionBounds(xPositionChange, yPositionChange).intersects(entities[i].getCollisionBounds(0, 0))) {
-                return true;
-            }
-        }
-        return false;
+            return false;
     }
     
 

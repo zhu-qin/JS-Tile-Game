@@ -1,5 +1,6 @@
 import {Entity} from "../entity.tsx";
 import { Assets } from '../../graphics/assets.tsx';
+import {Player} from '../creatures/player.tsx';
 
 
 class HealthPotion extends Entity {
@@ -30,7 +31,7 @@ class HealthPotion extends Entity {
 
     use() {
         let player = this.handler.getEntityManager().getPlayer()
-        player.heal(10);
+        player.heal(Math.floor(Player.maxHealth/4));
         player.removeItem(this);
     }
 

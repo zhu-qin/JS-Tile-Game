@@ -198,7 +198,7 @@ class ZombieBomber extends Creature {
         context.fillRect(
             this.x - this.handler.getGameCamera().xOffSet, 
             this.y - 12 - this.handler.getGameCamera().yOffSet, 
-            (this.health/10)*32,
+            (this.health/Creature.DEFAULT_HEALTH)*32,
              6);
 
         context.strokeStyle = "#e9120e";

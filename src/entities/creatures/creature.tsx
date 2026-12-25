@@ -6,7 +6,7 @@ import {Rectangle} from '../rectangle.tsx';
 class Creature extends Entity {
 
     static DEFAULT_SPEED: number = 3;
-    static DEFAULT_HEALTH: number = 10;
+    static DEFAULT_HEALTH: number = 15;
     static DEFAULT_CREATURE_WIDTH: number = 32;
     static DEFAULT_CREATURE_HEIGHT: number = 32;
 
@@ -96,7 +96,7 @@ class Creature extends Entity {
     }
 
     hurt(damage: number) {
-        if (this.active === false) {
+        if (this.active === false || this.invulnerability > 0) {
             return;
         }
 

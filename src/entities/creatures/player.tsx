@@ -26,6 +26,7 @@ class Player extends Creature {
 
     attackTimer: number = 20;
     inventory: Entity[]  = [];
+    invulnerability: number = 0;
   
 
     static projectileOffSet: Record<string, Object> = {
@@ -115,6 +116,12 @@ class Player extends Creature {
 
 
     tick() {
+        this.invulnerability -= 1;
+        if (this.invulnerability < 0) {
+            this.invulnerability = 0;
+        }
+
+
         this.checkFireBallInput();
         this.animateDown.tick();
 		this.animateUp.tick();
@@ -167,11 +174,13 @@ class Player extends Creature {
             32,
              6);
     
-        context.drawImage(this.currentFrame, 
+        if (Math.floor(this.invulnerability / 5) % 2 === 0) {
+            context.drawImage(this.currentFrame, 
                             this.x - this.handler.getGameCamera().xOffSet, 
                             this.y - this.handler.getGameCamera().yOffSet, 
                             this.width, 
                             this.height);
+        }
     }
 
     die() {

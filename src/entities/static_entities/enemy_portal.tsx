@@ -11,7 +11,7 @@ class EnemyPortal extends StaticEntity {
 
     isSolid: boolean = false;
     active: boolean = true;
-    spawnCoolDown: number = 200;
+    spawnCoolDown: number = 150;
 
     constructor(handler: Handler, x: number, y: number, lastFunction: Function) {
         super(handler,x, y, 96, 96);
@@ -26,10 +26,12 @@ class EnemyPortal extends StaticEntity {
     }
 
     countEnemies() {
+        if (this.checkCollisionWithOtherEntities(0,0)) {
+            return;
+        }
         this.spawnCoolDown += 1;
         let bomberCount = 0;
         let zombieCount = 0;
-
 
         this.handler.getEntityManager().getEntities().forEach((entity) => {
             if (entity instanceof ZombieBomber) {
@@ -40,10 +42,10 @@ class EnemyPortal extends StaticEntity {
             }
         })
 
-        if (bomberCount < EnemyPortal.numberOfZombieBombers && this.spawnCoolDown >= 600) {
+        if (bomberCount < EnemyPortal.numberOfZombieBombers && this.spawnCoolDown >= 150) {
             this.handler.getEntityManager().addEntity(new ZombieBomber(this.handler, this.x, this.y));
             this.spawnCoolDown = 0;
-        } else if (zombieCount < EnemyPortal.numberOfZombies && this.spawnCoolDown >= 600) {
+        } else if (zombieCount < EnemyPortal.numberOfZombies && this.spawnCoolDown >= 150) {
             this.handler.getEntityManager().addEntity(new Zombie(this.handler, this.x, this.y));
             this.spawnCoolDown = 0;
         }

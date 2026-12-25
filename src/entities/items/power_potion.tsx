@@ -32,9 +32,8 @@ class PowerPotion extends Entity {
     use() {
         let player = this.handler.getEntityManager().getPlayer()
         Player.maxHealth += 10;
+        PlayerFireBall.fireBallDamage += 1;
         player.heal(10);
-        PlayerFireBall.fireBallDamage += 3;
-
         player.removeItem(this);
     }
 

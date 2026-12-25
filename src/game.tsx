@@ -1,11 +1,11 @@
-import {Handler} from "./handler";
+import { Handler } from "./handler";
 import { State } from './states/state.tsx';
 import { GameState } from './states/game_state.tsx';
 import { Images } from './graphics/images.tsx';
 import { Assets } from './graphics/assets.tsx';
 import { KeyManager } from './input/key_manager.tsx';
 import { GameCamera } from './graphics/game_camera.tsx';
-import {MouseManager} from './input/mouse_manager.tsx';
+import { MouseManager } from './input/mouse_manager.tsx';
 import { UI } from './ui/ui.tsx';
 
 class Game {
@@ -14,7 +14,8 @@ class Game {
     width: number;
     height: number;
     running: boolean = false;
-    intervalId: ReturnType<typeof setInterval> | null = null;
+    destroyed: boolean = false;
+    requestAnimationFrameID: number | null = null;
     handler: Handler;
     gameState: GameState;
     keyManager: KeyManager;
@@ -26,23 +27,17 @@ class Game {
     lastFrameTime = 0;
     fpsInterval = 1000 / 60;
 
-    constructor(width: number, height: number) {
+    constructor(width: number, height: number, canvas: HTMLCanvasElement) {
         this.width = width;
         this.height = height;
-        this.running = false;
+        this.canvas = canvas;
         this.init();
-        
     }
 
     init() {
-        const canvasEl = document.getElementById("canvas") as HTMLCanvasElement | null;
-        if (!canvasEl) {
-            throw new Error("Canvas element with id 'canvas' not found.");
+        if (!this.canvas) {
+            throw new Error("Canvas element not found.");
         }
-
-        this.canvas = canvasEl;
-        // this.canvas.width = this.width;
-        // this.canvas.height = this.height;
 
         const ctx = this.canvas.getContext("2d");
         if (!ctx) {
@@ -56,24 +51,26 @@ class Game {
         this.mouseManager = new MouseManager(this.handler);
         this.gameState = new GameState(this.handler);
         this.ui = new UI(this.handler);
-      
+
         State.setState(this.gameState);
 
         const startFunction = () => {
-                Assets.init();
-                this.start();
-                this.pauseGame();
-            }
+            // Abort if React unmounted this instance while images were still loading
+            if (this.destroyed) return;
+
+            Assets.init();
+            this.start();
+            this.pauseGame();
+        };
 
         Images.loadImages(this.context, startFunction);
     }
 
     start() {
-       if(this.running) {
+        if (this.running || this.destroyed) {
             return;
-       }
-       this.run();
-       this.running = true;       
+        }
+        this.run();
     }
 
     stop() {
@@ -84,15 +81,21 @@ class Game {
         this.running = false;
     }
 
+    // Call this inside your React useEffect cleanup function
+    destroy() {
+        this.destroyed = true;
+        this.stop();
+        this.keyManager.destroy();
+        // If MouseManager attaches window/canvas listeners, call this.mouseManager.destroy() here too
+    }
+
     restart() {
         if (this.running) {
-            return
-        } else {
-            this.gameState = new GameState(this.handler);
-            State.setState(this.gameState);
-            this.running = true;
-            this.run();
+            return;
         }
+        this.gameState = new GameState(this.handler);
+        State.setState(this.gameState);
+        this.run();
     }
 
     pauseGame() {
@@ -108,6 +111,7 @@ class Game {
         this.running = true;
 
         const loop = (timestamp: number) => {
+            if (this.destroyed) return;
             this.requestAnimationFrameID = requestAnimationFrame(loop);
 
             const elapsed = timestamp - this.lastFrameTime;
@@ -126,23 +130,23 @@ class Game {
     }
 
     tick() {
-        this.keyManager.tick();
-        this.mouseManager.tick();
-        this.gameState.tick();
-        this.ui.tick();
+        this.keyManager.tick();     // 1. Update held direction/firing states
+        this.mouseManager.tick();   // 2. Update mouse state
+        this.ui.tick();             // 3. UI consumes single-press keys first
+        this.gameState.tick();      // 4. Game world consumes remaining keys
+        this.keyManager.endFrame(); // 5. Clear unconsumed justPressed keys last
     }
 
     render() {
         this.context.clearRect(0, 0, this.width, this.height);
         this.context.save();
         this.context.beginPath();
-        this.context.rect(0,0, this.width, this.height - Handler.UI_HEIGHT);
+        this.context.rect(0, 0, this.width, this.height - Handler.UI_HEIGHT);
         this.context.clip();
         this.gameState.render(this.context);
         this.context.restore();
-        this.ui.render(this.context)
+        this.ui.render(this.context);
     }
 }
-
 
 export { Game };

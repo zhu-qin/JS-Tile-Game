@@ -45,6 +45,13 @@ class UI {
     }
 
     render(context) {
+
+        context.fillStyle = "#b8afad";
+        context.fillRect(this.x, this.y, this.width, this.height);
+        context.strokeStyle = "#b8afad";
+        context.lineWidth = 3;
+        context.strokeRect(this.x, this.y, this.width, this.height);
+        
         this.buttons.forEach((button) => {
             button.render(context)
         })
